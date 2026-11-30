@@ -61,3 +61,6 @@
 # 統合: backoffice-bpo-toha に吸収（2026-11-12）
 /blog/keihi-seisan-bpo/ /blog/backoffice-bpo-toha 301
 /blog/keihi-seisan-bpo /blog/backoffice-bpo-toha 301
+# 統合: gaichuuhi-seikyuusho-nashi に吸収（2026-11-30）
+/blog/gaichuuhi-seikyusho-template-muryou/ /blog/gaichuuhi-seikyuusho-nashi/ 301
+/blog/gaichuuhi-seikyusho-template-muryou /blog/gaichuuhi-seikyuusho-nashi/ 301
