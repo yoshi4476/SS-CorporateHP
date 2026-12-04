@@ -64,11 +64,11 @@ jobs:
       - name: 写真の場所に版の印を付ける
         run: python3 scripts/asset_version.py out
 
-      # 制作見本（/samples/）が書き出しにそろっているか。判定そのものの試しも先に通す
-      - name: 制作見本がそろっているか
+      # 制作見本は別の置き場に移した（2026-12-04）。書き出しに /samples/ が無く、旧URLの転送があるか。判定そのものの試しも先に通す
+      - name: 制作見本の転送がそろっているか
         run: |
           node scripts/check-samples.test.mjs
-          node scripts/check-samples.mjs --files out/samples
+          node scripts/check-samples.mjs --files out
 
       # 一時的な通信エラーで止まらないよう、配信は3回まで試す
       - name: Cloudflare Pages へ配信
@@ -92,7 +92,7 @@ jobs:
       - name: 公開の確認
         run: node scripts/verify-live.mjs
 
-      # 制作見本が本番で見られるか（開ける・CSP が付いていない・Web制作のページからリンクがある）。
+      # 制作見本が見られるか（旧URLが新しい置き場へ 301・開ける・CSP が付いていない・Web制作のページからリンクがある）。
       # 毎日の定時の配信でも走るので、毎日の見張りを兼ねる
       - name: 制作見本が本番で見られるか
         run: node scripts/check-samples.mjs --base https://corp.7senses.co.jp --page /services/web-production/

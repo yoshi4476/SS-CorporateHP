@@ -1,16 +1,17 @@
-// 制作見本（/samples/<名前>/）が見られるかを確かめる。見られなければ終了コード 1（Actions が失敗として知らせる）。
+// 制作見本が見られるかを確かめる。見られなければ終了コード 1（Actions が失敗として知らせる）。
 //
-//   node check-samples.mjs --files <samples のフォルダ>                  配信の前: 7件の index.html がそろっているか
-//   node check-samples.mjs --base https://example.jp --page /cases/      配信の後と毎日: 本番で開けるか・CSP が無いか・
-//                                                                         元のページから7件へのリンクがあるか
+//   node check-samples.mjs --files out                                   配信の前: 書き出しに /samples/ が無く、旧URLの転送がそろっているか
+//   node check-samples.mjs --base https://example.jp --page /cases/      配信の後と毎日: 旧URLが新しい置き場へ 301 で行くか・
+//                                                                         見本が開けるか・CSP が無いか・元のページから7件へのリンクがあるか
 //
-// 2026-11-20 に見本を claude.ai のアーティファクトからサイトの中へ移した。アーティファクトは版を直すたびに共有を
-// やり直す必要があり見られなくなった。サイトの中でも、全ページ用の CSP が見本のスクリプトを止めた（リズコム）。
-// 見本は CONFLUX PARTNERS・リズコム・セブンセンシズの3サイトに同じものを置いている（どれかを直したら3つともそろえる）。
-import { existsSync } from "node:fs";
+// 2026-12-04 に見本をこのサイトの /samples/ から別の置き場（SAMPLES_SITE）へ移した。見本は noindex なので、
+// サイトの中に置くと「noindex で除外」が Search Console に並ぶ（運用者「noindex で見えなくなるのが一番だめ」）。
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 export const NAMES = ["artmake", "india-recruit", "luxury-guide", "kaitori", "seikotsuin", "realestate-satei", "yakiniku"];
+export const SAMPLES_SITE = "https://ss-site-samples.pages.dev";
+const REDIRECT_RULE = `/samples/* ${SAMPLES_SITE}/:splat 301`;
 const UA = { "User-Agent": "samples-check" };
 
 function arg(name) {
@@ -27,19 +28,33 @@ export function judgeSample(status, headers, body) {
   return out;
 }
 
-// 元のページから見本へのリンクが無い名前
-export function missingLinks(body) {
-  return NAMES.filter((n) => !body.includes(`/samples/${n}/`));
+// 旧URL /samples/<名前>/ の応答を判定する（新しい置き場の同じ場所へ 301 で行くこと）
+export function judgeOldUrl(name, status, location) {
+  const want = `${SAMPLES_SITE}/${name}/`;
+  const out = [];
+  if (status !== 301) out.push(`応答が ${status}（301 ではない）`);
+  if (location !== want) out.push(`転送先が ${location || "無し"}（${want} ではない）`);
+  return out;
 }
 
-async function get(url) {
+// 元のページから見本へのリンクが無い名前
+export function missingLinks(body) {
+  return NAMES.filter((n) => !body.includes(`${SAMPLES_SITE}/${n}/`));
+}
+
+// _redirects に旧URLの転送の行があるか（空白の数は問わない）
+export function hasRedirectRule(text) {
+  return text.split("\n").some((l) => l.trim().split(/\s+/).join(" ") === REDIRECT_RULE);
+}
+
+async function get(url, redirect = "follow") {
   // 配信の直後は反映に少し時間がかかるので、数回試す
   let last;
   for (let i = 1; i <= 5; i++) {
     try {
-      const res = await fetch(url, { headers: UA, redirect: "follow" });
+      const res = await fetch(url, { headers: UA, redirect });
       last = { status: res.status, headers: res.headers, body: await res.text() };
-      if (res.ok) return last;
+      if (res.ok || (redirect === "manual" && res.status === 301)) return last;
     } catch (e) {
       last = { status: String(e && e.message), headers: new Headers(), body: "" };
     }
@@ -52,15 +67,19 @@ async function main() {
   const fails = [];
   const dir = arg("--files");
   if (dir) {
-    for (const n of NAMES) if (!existsSync(join(dir, n, "index.html"))) fails.push(`${n}: ${dir} に index.html が無い`);
+    if (existsSync(join(dir, "samples"))) fails.push(`${dir}/samples がある（見本はサイトの中に置かない）`);
+    const red = join(dir, "_redirects");
+    if (!existsSync(red) || !hasRedirectRule(readFileSync(red, "utf8"))) fails.push(`${red} に「${REDIRECT_RULE}」が無い`);
   } else {
     const base = arg("--base");
     const page = arg("--page");
     if (!base || !page) throw new Error("--files か、--base と --page を渡してください");
     for (const n of NAMES) {
-      const r = await get(`${base}/samples/${n}/`);
-      const why = judgeSample(r.status, r.headers, r.body);
-      console.log(`${why.length ? "NG" : "OK"}  /samples/${n}/${why.length ? "（" + why.join("・") + "）" : ""}`);
+      const old = await get(`${base}/samples/${n}/`, "manual");
+      const why = judgeOldUrl(n, old.status, old.headers.get("location"));
+      const r = await get(`${SAMPLES_SITE}/${n}/`);
+      why.push(...judgeSample(r.status, r.headers, r.body));
+      console.log(`${why.length ? "NG" : "OK"}  /samples/${n}/ → ${SAMPLES_SITE}/${n}/${why.length ? "（" + why.join("・") + "）" : ""}`);
       if (why.length) fails.push(`${n}: ${why.join("・")}`);
     }
     const p = await get(base + page);
