@@ -48,13 +48,15 @@ export function hasRedirectRule(text) {
 }
 
 async function get(url, redirect = "follow") {
-  // 配信の直後は反映に少し時間がかかるので、数回試す
+  // 配信の直後は反映に少し時間がかかるので、数回試す。旧URLは配信の直後しばらく前の 200 が返る端があり
+  // （2026-12-04 の初回の配信で7件中2件）、301 になるまで長めに待つ
+  const manual = redirect === "manual";
   let last;
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= (manual ? 12 : 5); i++) {
     try {
       const res = await fetch(url, { headers: UA, redirect });
       last = { status: res.status, headers: res.headers, body: await res.text() };
-      if (res.ok || (redirect === "manual" && res.status === 301)) return last;
+      if (manual ? res.status === 301 : res.ok) return last;
     } catch (e) {
       last = { status: String(e && e.message), headers: new Headers(), body: "" };
     }
