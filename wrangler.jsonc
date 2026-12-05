@@ -2,5 +2,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ss-corporate",
   // 静的書き出し (next build → out/) を Cloudflare Pages に配信する構成。
-  "pages_build_output_dir": "out"
+  "pages_build_output_dir": "out",
+  // AI のクローラーの訪問の記録（管制塔。functions/_middleware.js）
+  "analytics_engine_datasets": [{ "binding": "AI_CRAWLS", "dataset": "ai_crawls" }]
 }
