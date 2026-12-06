@@ -14,6 +14,7 @@ import BusinessMap from "@/components/BusinessMap";
 import NumberWall from "@/components/NumberWall";
 import GrowthChart from "@/components/GrowthChart";
 import BusinessShowcase from "@/components/BusinessShowcase";
+import Photo from "@/components/Photo";
 import SelfCheckBand from "@/components/SelfCheckBand";
 import DevPartnerBand from "@/components/DevPartnerBand";
 import JsonLd from "@/components/JsonLd";
@@ -201,11 +202,10 @@ export default function Home() {
           </Reveal>
           <Reveal delay={0.25}>
             <figure className="group relative mx-auto mt-14 aspect-[16/9] max-w-6xl overflow-hidden rounded-[2rem] shadow-lift md:mt-20 md:aspect-[21/9]">
-              <Image
+              <Photo
                 src="/images/scene-vision.webp"
                 alt="明るいオフィスで、施策を数字で話し合うチーム"
-                fill
-                sizes="(min-width: 1280px) 1152px, 100vw"
+                sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
                 className="object-cover object-[50%_40%] transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
               />
               <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />

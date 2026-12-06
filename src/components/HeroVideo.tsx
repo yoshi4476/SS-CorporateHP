@@ -58,6 +58,19 @@ export default function HeroVideo({ objectPosition = "center" }: { objectPositio
       const webm = !!ref.current?.canPlayType('video/webm; codecs="vp9"');
       setSrc(`/videos/hero${small ? "-m" : ""}.${webm ? "webm" : "mp4"}`);
     };
+    // スマホは最初の操作（タップ・スクロール・キー）の後に読む。読み込みの後に読むと、操作しない人にも 0.8MB の動画を送り、
+    // 健康診断の速度でページの重さが 2.2MB（目安 1.6MB）になっていた（2026-12-07）。データ節約・2G では読まない
+    if (small) {
+      const c = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+      if (c?.saveData || /2g/.test(c?.effectiveType ?? "")) return;
+      const ev = ["pointerdown", "keydown", "touchstart", "wheel", "scroll"];
+      const go = () => {
+        ev.forEach((e) => window.removeEventListener(e, go, true));
+        pick();
+      };
+      ev.forEach((e) => window.addEventListener(e, go, { capture: true, passive: true }));
+      return () => ev.forEach((e) => window.removeEventListener(e, go, true));
+    }
     const later = () => window.setTimeout(pick, 600);
     if (document.readyState === "complete") later();
     else window.addEventListener("load", later, { once: true });

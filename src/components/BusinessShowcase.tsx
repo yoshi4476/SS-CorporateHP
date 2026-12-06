@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/Photo";
 import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { services } from "@/lib/services";
@@ -31,11 +31,10 @@ export default function BusinessShowcase() {
               */}
               {s.cardImage ? (
                 <>
-                  <Image
+                  <Photo
                     src={s.cardImage.src}
                     alt={s.cardImage.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    sizes={`(max-width: 1024px) calc(100vw - 2.5rem), ${featured ? "min(100vw, 1240px)" : i >= 5 ? "33vw" : "50vw"}`}
                     className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
                   />
                   <span
