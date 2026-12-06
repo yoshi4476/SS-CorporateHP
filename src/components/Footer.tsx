@@ -4,6 +4,7 @@ import { services } from "@/lib/services";
 import { news } from "@/lib/news";
 import { site } from "@/lib/site";
 import { toolsIndex } from "@/lib/aio";
+import { SITE_HEALTH } from "@/lib/siteHealth";
 import { readingLinks } from "@/lib/reading";
 
 // 制作・顧問の関係を書いた表記。関係を書いた相互リンクなので文言を省かず、リンクの評価を止める rel も付けない
@@ -90,6 +91,11 @@ export default function Footer() {
               <li>
                 <Link href="/tools/keiri-check" className="tap font-bold text-gold-bright transition-colors hover:text-white">
                   経理、外に出すべき？5問のセルフチェック
+                </Link>
+              </li>
+              <li>
+                <Link href={SITE_HEALTH.href} className="tap font-bold text-gold-bright transition-colors hover:text-white">
+                  {SITE_HEALTH.name}
                 </Link>
               </li>
               <li>

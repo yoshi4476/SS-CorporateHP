@@ -9,6 +9,7 @@ import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/services";
 import { sheet } from "@/lib/bpo";
 import { site } from "@/lib/site";
+import { SITE_HEALTH } from "@/lib/siteHealth";
 import { track } from "@/components/Tracking";
 import { useTurnstile } from "@/lib/turnstile";
 import { firstTouch } from "@/lib/firstTouch";
@@ -34,6 +35,7 @@ function caseStep(slug: string): Step {
 function nextSteps(slug: string): Step[] {
   if (WEB_SLUGS.has(slug)) {
     return [
+      { kind: "ツール", title: SITE_HEALTH.name, body: "セキュリティ・表示速度・スマホ対応・AIO・SEO・メールまで、11分野をURLだけで診断します。", href: SITE_HEALTH.href },
       { kind: "ツール", title: "URL診断（サイトの14項目を採点）", body: "AIと検索にサイトが読まれているかを100点満点で採点し、直す順番まで出します。", href: `${LAB}/tools/url-check/?src=corp_contact_done`, external: true },
       { kind: "資料", title: "AI検索対策チェックリスト（業種別PDF）", body: "歯科医院・クリニック・不動産会社・工務店・士業事務所の5業種。メールアドレスの入力だけで届きます。", href: `${LAB}/download/?src=corp_contact_done`, external: true },
       caseStep(slug),

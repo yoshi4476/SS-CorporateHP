@@ -12,6 +12,7 @@ import { services } from "@/lib/services";
 import { diagnostics, toolsIndex } from "@/lib/aio";
 import { site } from "@/lib/site";
 import { developer, developerOrg } from "@/lib/developer";
+import { SITE_HEALTH } from "@/lib/siteHealth";
 
 // 診断はあくまで簡易的なもの。過信されないよう、導線のそばに必ず添える。
 const DIAGNOSIS_NOTE = "簡易的なチェックのため、正確な情報や詳しい内容をお知りになりたい方はご連絡ください。";
@@ -206,6 +207,14 @@ export default function Header() {
                       <span className="text-sm font-bold text-ink">{KEIRI_CHECK.name}</span>
                       <span className="shrink-0 text-xs text-slate">{KEIRI_CHECK.spec}</span>
                     </Link>
+                    <p className="mt-2 border-t border-line px-4 pb-1 pt-3 text-xs font-bold text-pulse">Webサイト</p>
+                    <Link
+                      href={SITE_HEALTH.href}
+                      className="flex items-baseline justify-between gap-3 rounded-xl bg-pulse/5 px-4 py-3 transition-colors hover:bg-mist"
+                    >
+                      <span className="text-sm font-bold text-ink">{SITE_HEALTH.name}</span>
+                      <span className="shrink-0 text-xs text-slate">{SITE_HEALTH.spec}</span>
+                    </Link>
                     <p className="mt-2 border-t border-line px-4 pb-1 pt-3 text-xs font-bold text-slate">{WEB_CHECKS_LABEL}</p>
                     <ul>
                       {WEB_CHECKS.map((d) => (
@@ -358,6 +367,12 @@ export default function Header() {
                   className="tap mt-3 font-bold text-gold-bright transition-colors hover:text-white"
                 >
                   {KEIRI_CHECK.name}（{KEIRI_CHECK.spec}）
+                </Link>
+                <Link
+                  href={SITE_HEALTH.href}
+                  className="tap mt-2 block font-bold text-gold-bright transition-colors hover:text-white"
+                >
+                  {SITE_HEALTH.name}（{SITE_HEALTH.spec}）
                 </Link>
                 <p className="mt-3 text-xs font-bold text-white/60">{WEB_CHECKS_LABEL}</p>
                 <ul className="mt-1 grid gap-0 md:mt-2 md:gap-2.5">

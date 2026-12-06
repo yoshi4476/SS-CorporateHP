@@ -20,6 +20,7 @@ import {
 } from "@/lib/aio";
 import { site } from "@/lib/site";
 import AioScan from "@/components/AioScan";
+import { SITE_HEALTH } from "@/lib/siteHealth";
 
 // AIOページ専用の詳細セクション群 (背景データ・用語・実装層・比較・測定・料金)。
 
@@ -314,7 +315,7 @@ export default function AioDetail() {
               <Reveal delay={0.08}>
                 <h3 className="mt-2 text-lg font-bold">当社の無料セルフチェック</h3>
                 <p className="mt-3 text-sm leading-7 text-slate">
-                  運営メディア「AI集客ラボ」で公開しています。登録不要・その場で結果が出ます。
+                  Webサイト健康診断はこのサイトで、そのほかは運営メディア「AI集客ラボ」で公開しています。登録不要・その場で結果が出ます。
                 </p>
                 <p className="mt-3 rounded-xl border border-line bg-raise px-4 py-3 text-sm leading-7 text-slate">
                   簡易的なチェックのため、正確な情報や詳しい内容をお知りになりたい方は
@@ -323,6 +324,20 @@ export default function AioDetail() {
                   </Link>
                   。無料の現状分析レポートをお渡しします。
                 </p>
+              </Reveal>
+              <Reveal delay={0.09}>
+                <Link
+                  href={SITE_HEALTH.href}
+                  data-cta="aio_tools_site-health"
+                  className="group block rounded-2xl border-2 border-pulse bg-raise p-6 shadow-card transition-colors hover:bg-mist"
+                >
+                  <div className="flex items-baseline justify-between gap-3">
+                    <h4 className="text-base font-bold group-hover:text-pulse">{SITE_HEALTH.name}</h4>
+                    <span className="shrink-0 text-xs font-bold text-pulse">{SITE_HEALTH.spec}</span>
+                  </div>
+                  <p className="mt-3 text-sm leading-7 text-slate">{SITE_HEALTH.body}</p>
+                  <p className="mt-4 text-xs font-bold text-pulse">診断する →</p>
+                </Link>
               </Reveal>
               <Reveal delay={0.1}>
                 <div className="rounded-2xl border-2 border-pulse bg-raise p-6 shadow-card">
