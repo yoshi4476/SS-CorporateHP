@@ -67,6 +67,7 @@ jobs:
       # 制作見本は別の置き場に移した（2026-12-04）。書き出しに /samples/ が無く、旧URLの転送があるか。判定そのものの試しも先に通す
       - name: 制作見本の転送がそろっているか
         run: |
+          node scripts/warm.test.mjs
           node scripts/check-samples.test.mjs
           node scripts/check-samples.mjs --files out
 
@@ -91,6 +92,12 @@ jobs:
       # ここが落ちれば Actions が失敗として通知されるので、無言の停止を防げる
       - name: 公開の確認
         run: node scripts/verify-live.mjs
+
+      # 組み立てのたびに _next/static の名前と写真の版の印（?v=）が変わり、新しいファイルは最初の1回だけ拠点のキャッシュに無く遅い
+      # （2026-12-07、別のサイトで配信の直後の PageSpeed が LCP 3.9秒、その後は 1.7秒）。上で本番が答えるのを確かめてから、
+      # トップが読むファイルを1回ずつ読んで載せる（載るのは Actions の実行環境に近い拠点だけ）
+      - name: 配信の拠点のキャッシュに載せる
+        run: node scripts/warm.mjs --base https://corp.7senses.co.jp --page /
 
       # 制作見本が見られるか（旧URLが新しい置き場へ 301・開ける・CSP が付いていない・Web制作のページからリンクがある）。
       # 毎日の定時の配信でも走るので、毎日の見張りを兼ねる
