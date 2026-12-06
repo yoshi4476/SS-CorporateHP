@@ -12,7 +12,7 @@ const PATH = SITE_HEALTH.href;
 export const metadata: Metadata = pageMeta({
   title: "Webサイト健康診断（無料）｜11分野・67項目",
   description:
-    "URLを入れるだけで、セキュリティ・表示速度・スマホ対応・AIO・SEO・メール・法令の表示まで11分野を無料で診断します。約45項目をその場で判定し、全67項目の詳しい版のレポートも無料で申し込めます。登録は不要です。",
+    "URLを入れるだけで、セキュリティ・表示速度・スマホ対応・AIO・SEO・メール・法令の表示まで11分野を無料で診断します。約50項目をその場で判定し、聞き取り・競合・AIの確認を足すと66項目まで判定します。全67項目の詳しい版のレポートも無料で申し込めます。登録は不要です。",
   path: PATH,
 });
 
@@ -39,7 +39,7 @@ export default function SiteHealthPage() {
             url: `${site.url}${PATH}`,
             applicationCategory: "BusinessApplication",
             operatingSystem: "Web",
-            description: "URLを入れるだけで11分野を診断し、約45項目をその場で判定します。全67項目の詳しい版のレポートも無料で申し込めます。",
+            description: "URLを入れるだけで11分野を診断し、約50項目をその場で判定し、聞き取り・競合・AIの確認を足すと66項目まで判定します。全67項目の詳しい版のレポートも無料で申し込めます。",
             offers: { "@type": "Offer", price: "0", priceCurrency: "JPY" },
             provider: { "@id": `${site.url}/#organization` },
           },
@@ -71,7 +71,7 @@ export default function SiteHealthPage() {
           </h1>
           <p className="mt-6 text-[15px] leading-[1.9] text-slate md:text-base">
             <strong className="font-bold text-ink">URLを入れるだけで、セキュリティ・表示速度・スマホ対応・AIO・SEO・メール・法令の表示まで11分野を無料で診断します。</strong>
-            外から確かめられる約45項目はその場で判定し、残り（バックアップ・保守体制・メールの届き方・決済の守り・競合との比較）は、詳しい版のレポートで無料でお調べします。
+            外から確かめられる約50項目はその場で判定し、聞き取り（バックアップ・ログインの守り・決済の守りなど）・競合のURL・地域と業種を入れると66項目まで判定します。担当の確認を加えた詳しい版のレポートも無料です。
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
             {["無料", "登録不要", "URLだけ", "詳しい版のレポートも無料"].map((t) => (
