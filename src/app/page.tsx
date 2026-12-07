@@ -17,6 +17,7 @@ import BusinessShowcase from "@/components/BusinessShowcase";
 import Photo from "@/components/Photo";
 import SelfCheckBand from "@/components/SelfCheckBand";
 import DevPartnerBand from "@/components/DevPartnerBand";
+import DevRecord from "@/components/DevRecord";
 import JsonLd from "@/components/JsonLd";
 import { IndustryBars, GaugeDonut, RankTable } from "@/components/charts";
 import { Reveal, CountUp } from "@/components/motion";
@@ -228,6 +229,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 開発の実績（運用者 2026-12-07「これの上に今まで受けた実績出すこと」） */}
+      <DevRecord />
+
       {/* システム開発の要約（運用者の決定 2026-12-07: システム開発を主役に）。部品は既存のもの（区画の型は下の AI検索対策、
           札は事業ページの特長と同じ）。詳しい説明・お悩み・取り組み例・質問は事業ページに置き、ここは要点と入口だけにする */}
       <section id="system-development" data-area="システム開発" data-area-id="sysdev" className="relative scroll-mt-24 overflow-hidden border-b border-line bg-mist py-24 md:py-32" aria-labelledby="sysdev-heading">
@@ -235,8 +239,8 @@ export default function Home() {
           <div className="grid items-center gap-10 md:grid-cols-[1.25fr_1fr]">
             <SectionHead
               id="sysdev-heading"
-              title="Excelと紙の業務を、システムにする"
-              lead="ツールをまたぐ二度打ちや、担当者しか触れない集計表。==市販のツールで足りるなら作らない==ことも含めて、無料相談で一緒に見極めます。"
+              title="受発注・顧客・在庫の管理を、御社のやり方のままシステムに"
+              lead="同じ数字を何度も打ち直す作業や、あの人しか分からないExcelをなくします。==市販のツールで足りる場合は、作らずにそちらをおすすめします。=="
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
@@ -281,36 +285,41 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ステートメント */}
-      <section id="vision" data-area="ステートメント" data-area-id="vision" className="relative scroll-mt-24 overflow-hidden py-24 md:py-36">
-        <div className="relative mx-auto max-w-7xl px-5 text-center">
-          <Reveal>
-            <p className="mx-auto max-w-4xl text-2xl font-black leading-[1.8] md:text-5xl md:leading-[1.7]">
-              成果は、<mark className="marker">数字</mark>で語る。
-              <br />
-              集客は、<span className="text-pulse">AI</span>で仕組みにする。
-            </p>
-          </Reveal>
-          <Reveal delay={0.15}>
-            <p className="mx-auto mt-10 max-w-2xl text-[15px] leading-[1.9] text-slate md:text-base">
-              私たちは「頑張ります」とは言いません。支援実績・継続率・改善率——すべての仕事を
-              <mark className="marker">数字で設計し、数字で報告</mark>
-              します。現場で積み上げた実践データを、誰でも再現できる仕組みへ。それがセブンセンシズの仕事です。
-            </p>
-          </Reveal>
-          <Reveal delay={0.25}>
-            <figure className="group relative mx-auto mt-14 aspect-[16/9] max-w-6xl overflow-hidden rounded-[2rem] shadow-lift md:mt-20 md:aspect-[21/9]">
-              <Photo
-                src="/images/scene-vision.webp"
-                alt="机の上の、印刷した月次の報告書のグラフと付箋"
-                sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
-                className="object-cover object-[50%_40%] transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
-              />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
-              <figcaption className="absolute bottom-5 left-6 text-left text-white md:bottom-8 md:left-10">
-                <span className="mt-2 block text-base font-bold md:text-2xl">現場のデータを、仕組みに。</span>
-              </figcaption>
-            </figure>
+      {/* 開発・事業づくりの相談は、当社の顧問 YW のサイト（CONFLUX PARTNERS）へ */}
+      <DevPartnerBand />
+
+      {/* 進め方 */}
+      <section id="process" data-area="進め方" data-area-id="process" className="scroll-mt-24 py-24 md:py-32" aria-labelledby="process-heading">
+        <div className="mx-auto max-w-7xl px-5">
+          <div className="grid items-center gap-10 md:grid-cols-[1.25fr_1fr]">
+            <SectionHead
+              title="ご相談から成果まで、4つのステップ"
+              lead="どのサービスも、いきなり契約から始まることはありません。まず現状を診断し、==効果の見込みを数字で確認==してから進めます。"
+            />
+            <Reveal delay={0.1}>
+              <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
+                <Photo src="/images/scene-process.webp" alt="オンラインの相談で、画面の相手の話をメモに取る当社の担当" sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              </figure>
+            </Reveal>
+          </div>
+          <div className="mt-12">
+            <FlowSteps
+              steps={[
+                { title: "無料相談", body: "課題と現状をオンラインで伺います。所要30〜60分です。" },
+                { title: "診断・ご提案", body: "現状分析をもとに、施策の優先度と費用対効果をご提示します。" },
+                { title: "実装・構築", body: "契約後、専任チームが設計から実装までを進めます。" },
+                { title: "運用・改善", body: "月次レポートで成果を可視化し、改善を積み重ねます。" },
+              ]}
+            />
+          </div>
+          <Reveal delay={0.1} className="mt-10 flex justify-center">
+            <Link
+              href="/contact"
+              data-cta="top_process_contact"
+              className="rounded-full bg-gold-bright px-10 py-4 text-center text-sm font-bold text-ink shadow-card transition-transform hover:-translate-y-0.5"
+            >
+              まず無料相談で話してみる
+            </Link>
           </Reveal>
         </div>
       </section>
@@ -350,9 +359,6 @@ export default function Home() {
           </Reveal>
         </div>
       </section>
-
-      {/* 開発・事業づくりの相談は、当社の顧問 YW のサイト（CONFLUX PARTNERS）へ */}
-      <DevPartnerBand />
 
       {/* 数字の壁 */}
       <section id="numbers" data-area="数字" data-area-id="numbers" className="relative scroll-mt-24 overflow-hidden bg-ink py-24 text-white md:py-36" aria-labelledby="numbers-heading">
@@ -498,6 +504,105 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 導入事例 */}
+      <section id="cases" data-area="導入事例" data-area-id="cases" className="scroll-mt-24 border-t border-line bg-mist py-24 md:py-32" aria-labelledby="cases-heading">
+        <div className="mx-auto max-w-7xl px-5">
+          <SectionHead
+            title="数字が動いた、3つの現場"
+            lead="規模も業種も違う3社。共通しているのは、==施策を数字で設計し、数字で報告した==ことです。"
+          />
+          <p className="mt-3 text-xs text-slate">※ 写真はイメージです（支援先の写真ではありません）。</p>
+          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+            {cases.map((cs, i) => (
+              <Reveal key={cs.industry} delay={(i % 3) * 0.09}>
+                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-raise shadow-card">
+                  <figure className="relative aspect-[16/9] w-full">
+                    <Image src={CASE_PHOTO[cs.industry] ?? "/images/case-seizou.webp"} alt={`${cs.industry}の現場のイメージ`} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
+                  </figure>
+                  <div className="flex flex-1 flex-col p-7 md:p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">
+                      {cs.industry}
+                    </span>
+                    <Link href={`/services/${cs.slug}`} className="inline-flex min-h-9 items-center text-xs font-bold text-pulse hover:underline">
+                      {cs.service} →
+                    </Link>
+                  </div>
+                  <h3 className="mt-5 text-lg font-black leading-relaxed md:text-xl">{cs.headline}</h3>
+
+                  <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-mist/70 p-4">
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-slate">導入前</p>
+                      <p className="mt-1 text-sm font-medium leading-7 text-slate">{cs.before}</p>
+                    </div>
+                    <svg width="22" height="14" viewBox="0 0 34 20" aria-hidden className="shrink-0 text-pulse">
+                      <path d="M2 10h24M20 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-bold text-pulse">導入後</p>
+                      <p className="mt-1 text-sm font-bold leading-7 text-ink">{cs.after}</p>
+                    </div>
+                  </div>
+
+                  <p className="mt-5 leading-none">
+                    <span className="num text-4xl font-bold md:text-5xl">{cs.metric.value}</span>
+                    <span className="ml-1 text-base font-bold text-pulse">{cs.metric.suffix}</span>
+                    <span className="mt-2 block text-xs text-slate">{cs.metric.label}</span>
+                  </p>
+
+                  <p className="mt-5 text-sm leading-7 text-slate">{cs.body}</p>
+
+                  {cs.voice && (
+                  <figure className="mt-auto border-t border-line pt-5">
+                    <blockquote className="text-sm leading-7 text-ink">
+                      <span className="font-data mr-1.5 text-base font-bold text-pulse">&ldquo;</span>
+                      {cs.voice}
+                    </blockquote>
+                    <figcaption className="mt-2.5 text-xs text-slate">— {cs.industry} ご担当者様</figcaption>
+                  </figure>
+                  )}
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ステートメント */}
+      <section id="vision" data-area="ステートメント" data-area-id="vision" className="relative scroll-mt-24 overflow-hidden py-24 md:py-36">
+        <div className="relative mx-auto max-w-7xl px-5 text-center">
+          <Reveal>
+            <p className="mx-auto max-w-4xl text-2xl font-black leading-[1.8] md:text-5xl md:leading-[1.7]">
+              成果は、<mark className="marker">数字</mark>で語る。
+              <br />
+              集客は、<span className="text-pulse">AI</span>で仕組みにする。
+            </p>
+          </Reveal>
+          <Reveal delay={0.15}>
+            <p className="mx-auto mt-10 max-w-2xl text-[15px] leading-[1.9] text-slate md:text-base">
+              私たちは「頑張ります」とは言いません。支援実績・継続率・改善率——すべての仕事を
+              <mark className="marker">数字で設計し、数字で報告</mark>
+              します。現場で積み上げた実践データを、誰でも再現できる仕組みへ。それがセブンセンシズの仕事です。
+            </p>
+          </Reveal>
+          <Reveal delay={0.25}>
+            <figure className="group relative mx-auto mt-14 aspect-[16/9] max-w-6xl overflow-hidden rounded-[2rem] shadow-lift md:mt-20 md:aspect-[21/9]">
+              <Photo
+                src="/images/scene-vision.webp"
+                alt="机の上の、印刷した月次の報告書のグラフと付箋"
+                sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
+                className="object-cover object-[50%_40%] transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
+              />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent" />
+              <figcaption className="absolute bottom-5 left-6 text-left text-white md:bottom-8 md:left-10">
+                <span className="mt-2 block text-base font-bold md:text-2xl">現場のデータを、仕組みに。</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+        </div>
+      </section>
+
       {/* 現場写真 + 代表メッセージ */}
       <section id="field" data-area="現場と代表" data-area-id="field" className="relative scroll-mt-24 overflow-hidden bg-ink py-24 text-white md:py-32" aria-labelledby="field-heading">
         <div aria-hidden className="grid-field-dark absolute inset-0" />
@@ -570,100 +675,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* 導入事例 */}
-      <section id="cases" data-area="導入事例" data-area-id="cases" className="scroll-mt-24 border-t border-line bg-mist py-24 md:py-32" aria-labelledby="cases-heading">
-        <div className="mx-auto max-w-7xl px-5">
-          <SectionHead
-            title="数字が動いた、3つの現場"
-            lead="規模も業種も違う3社。共通しているのは、==施策を数字で設計し、数字で報告した==ことです。"
-          />
-          <p className="mt-3 text-xs text-slate">※ 写真はイメージです（支援先の写真ではありません）。</p>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
-            {cases.map((cs, i) => (
-              <Reveal key={cs.industry} delay={(i % 3) * 0.09}>
-                <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-raise shadow-card">
-                  <figure className="relative aspect-[16/9] w-full">
-                    <Image src={CASE_PHOTO[cs.industry] ?? "/images/case-seizou.webp"} alt={`${cs.industry}の現場のイメージ`} fill sizes="(min-width: 1024px) 400px, 100vw" className="object-cover" />
-                  </figure>
-                  <div className="flex flex-1 flex-col p-7 md:p-8">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-white">
-                      {cs.industry}
-                    </span>
-                    <Link href={`/services/${cs.slug}`} className="inline-flex min-h-9 items-center text-xs font-bold text-pulse hover:underline">
-                      {cs.service} →
-                    </Link>
-                  </div>
-                  <h3 className="mt-5 text-lg font-black leading-relaxed md:text-xl">{cs.headline}</h3>
-
-                  <div className="mt-6 flex items-center gap-3 rounded-2xl border border-line bg-mist/70 p-4">
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-slate">導入前</p>
-                      <p className="mt-1 text-sm font-medium leading-7 text-slate">{cs.before}</p>
-                    </div>
-                    <svg width="22" height="14" viewBox="0 0 34 20" aria-hidden className="shrink-0 text-pulse">
-                      <path d="M2 10h24M20 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-bold text-pulse">導入後</p>
-                      <p className="mt-1 text-sm font-bold leading-7 text-ink">{cs.after}</p>
-                    </div>
-                  </div>
-
-                  <p className="mt-5 leading-none">
-                    <span className="num text-4xl font-bold md:text-5xl">{cs.metric.value}</span>
-                    <span className="ml-1 text-base font-bold text-pulse">{cs.metric.suffix}</span>
-                    <span className="mt-2 block text-xs text-slate">{cs.metric.label}</span>
-                  </p>
-
-                  <p className="mt-5 text-sm leading-7 text-slate">{cs.body}</p>
-
-                  {cs.voice && (
-                  <figure className="mt-auto border-t border-line pt-5">
-                    <blockquote className="text-sm leading-7 text-ink">
-                      <span className="font-data mr-1.5 text-base font-bold text-pulse">&ldquo;</span>
-                      {cs.voice}
-                    </blockquote>
-                    <figcaption className="mt-2.5 text-xs text-slate">— {cs.industry} ご担当者様</figcaption>
-                  </figure>
-                  )}
-                  </div>
-                </article>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 進め方 */}
-      <section id="process" data-area="進め方" data-area-id="process" className="scroll-mt-24 py-24 md:py-32" aria-labelledby="process-heading">
-        <div className="mx-auto max-w-7xl px-5">
-          <div className="grid items-center gap-10 md:grid-cols-[1.25fr_1fr]">
-            <SectionHead
-              title="ご相談から成果まで、4つのステップ"
-              lead="どのサービスも、いきなり契約から始まることはありません。まず現状を診断し、==効果の見込みを数字で確認==してから進めます。"
-            />
-            <Reveal delay={0.1}>
-              <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Photo src="/images/scene-process.webp" alt="オンラインの相談で、画面の相手の話をメモに取る当社の担当" sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
-              </figure>
-            </Reveal>
-          </div>
-          <div className="mt-12">
-            <FlowSteps
-              steps={[
-                { title: "無料相談", body: "課題と現状をオンラインで伺います。所要30〜60分です。" },
-                { title: "診断・ご提案", body: "現状分析をもとに、施策の優先度と費用対効果をご提示します。" },
-                { title: "実装・構築", body: "契約後、専任チームが設計から実装までを進めます。" },
-                { title: "運用・改善", body: "月次レポートで成果を可視化し、改善を積み重ねます。" },
-              ]}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* 補助金バンド */}
-      <section id="subsidy" data-area="補助金" data-area-id="subsidy" className="scroll-mt-24 pb-24 md:pb-32" aria-labelledby="subsidy-heading">
+      <section id="subsidy" data-area="補助金" data-area-id="subsidy" className="scroll-mt-24 py-24 md:py-32" aria-labelledby="subsidy-heading">
         <div className="mx-auto max-w-7xl px-5">
           <Reveal>
             {/* 白の面が2つ続いて単調になるうえ、内容もお金の話なので、
@@ -704,6 +717,19 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" data-area="よくある質問" data-area-id="faq" className="scroll-mt-24 py-16 md:py-24" aria-labelledby="faq-heading">
+        {/* ほかの区画と同じ幅・同じ左端。見出しを左、質問を右に並べる（中央寄せの細い列だけ浮いていた） */}
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1fr_2fr] lg:gap-16">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <SectionHead title="よくあるご質問" />
+          </div>
+          <div>
+            <FaqList items={TOP_FAQ} />
+          </div>
+        </div>
+      </section>
+
       {/* お知らせ */}
       <section id="news" data-area="お知らせ" data-area-id="news" className="scroll-mt-24 border-t border-line bg-mist py-16 md:py-20" aria-labelledby="news-heading">
         <div className="mx-auto max-w-5xl px-5">
@@ -736,19 +762,6 @@ export default function Home() {
               </svg>
             </Link>
           </Reveal>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section id="faq" data-area="よくある質問" data-area-id="faq" className="scroll-mt-24 py-16 md:py-24" aria-labelledby="faq-heading">
-        {/* ほかの区画と同じ幅・同じ左端。見出しを左、質問を右に並べる（中央寄せの細い列だけ浮いていた） */}
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-[1fr_2fr] lg:gap-16">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <SectionHead title="よくあるご質問" />
-          </div>
-          <div>
-            <FaqList items={TOP_FAQ} />
-          </div>
         </div>
       </section>
 
