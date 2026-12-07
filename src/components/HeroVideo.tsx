@@ -1,6 +1,6 @@
 "use client";
 
-// ヒーローの全画面動画（街の場面をつないだ実写調の映像）と、右下の札。
+// ヒーローの全画面動画（システム開発の相談→設計→現場で使う→結果の4場面・18秒。2026-12-07 に街の場面から替えた）と、右下の札。
 // 札は以前、場面に合わせて「ある街の一日」（05:40 街が、目を覚ます…）を6枚入れ替えていたが、
 // 運用者の決定（「ある街の1日はいらない。リードを取れるものに、システム開発をメインに」2026-12-07）で、
 // システム開発のよくある依頼と相談の入口を出す1枚に固定した。4.5秒ごとに替わると相談の入口が6回に1回しか出ず、
@@ -81,7 +81,7 @@ export default function HeroVideo({ objectPosition = "center" }: { objectPositio
         src="/videos/hero-poster.webp"
         srcSet="/videos/hero-poster-960.webp 960w, /videos/hero-poster.webp 1600w"
         sizes="100vw"
-        alt="朝の大阪の街並み"
+        alt="打ち合わせ室で、依頼主と開発の担当が受発注と在庫の一覧を見て話す"
         fetchPriority="high"
         className="absolute inset-0 h-full w-full object-cover"
         style={{ objectPosition }}

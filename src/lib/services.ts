@@ -78,11 +78,11 @@ export const services: Service[] = [
     seoTitle: "システム開発｜業務システムを個別設計",
     image: {
       src: "/images/svc/system-development-1.webp",
-      alt: "ガラスの壁にシステムの構成図を描きながら設計を進める開発者",
+      alt: "倉庫の棚の前で、タブレットの業務アプリで在庫を数える",
     },
     cardImage: {
       src: "/images/svc/system-development-1.webp",
-      alt: "ガラスの壁にシステムの構成図を描きながら設計を進める開発者",
+      alt: "倉庫の棚の前で、タブレットの業務アプリで在庫を数える",
     },
     name: "システム開発",
     en: "System Development",
@@ -240,11 +240,11 @@ export const services: Service[] = [
     seoTitle: "経理BPO・記帳代行｜記帳から給与まで外注",
     image: {
       src: "/images/svc/keiri-bpo-1.webp",
-      alt: "届いた領収書と請求書をスキャナーで読み取り、仕分ける経理の手元",
+      alt: "請求書の束と画面の会計ソフトを照らし合わせる経理の担当",
     },
     cardImage: {
       src: "/images/svc/keiri-bpo-1.webp",
-      alt: "届いた領収書と請求書をスキャナーで読み取り、仕分ける経理の手元",
+      alt: "請求書の束と画面の会計ソフトを照らし合わせる経理の担当",
     },
     name: "経理BPO・記帳代行",
     en: "Accounting BPO",
@@ -381,11 +381,11 @@ export const services: Service[] = [
     seoTitle: "AI導入補助金ベンダー｜最大350万円・相談無料",
     image: {
       src: "/images/svc/ai-subsidy-1.webp",
-      alt: "申請書類とパソコンを前に、導入計画を確かめる経営者と担当者",
+      alt: "工場の事務所で、作業着の社長と当社の担当が申請書の下書きを確かめる",
     },
     cardImage: {
       src: "/images/svc/ai-subsidy-1.webp",
-      alt: "申請書類とパソコンを前に、導入計画を確かめる経営者と担当者",
+      alt: "工場の事務所で、作業着の社長と当社の担当が申請書の下書きを確かめる",
     },
     name: "AI導入補助金ベンダー",
     en: "AI Subsidy Vendor",
@@ -511,11 +511,11 @@ export const services: Service[] = [
     seoTitle: "MEO運用代行｜2,000件以上の運用実績",
     image: {
       src: "/images/svc/meo-1.webp",
-      alt: "店に入る前に、スマートフォンの地図で店を確かめる人",
+      alt: "開店前の店で、タブレットの地図の口コミを確かめる店主",
     },
     cardImage: {
       src: "/images/svc/meo-1.webp",
-      alt: "店に入る前に、スマートフォンの地図で店を確かめる人",
+      alt: "開店前の店で、タブレットの地図の口コミを確かめる店主",
     },
     name: "MEO運用代行",
     en: "Map Engine Optimization",
@@ -605,11 +605,11 @@ export const services: Service[] = [
     seoTitle: "AIO対策の運用代行｜AIに引用されるサイトへ",
     image: {
       src: "/images/svc/aio-1.webp",
-      alt: "夜、ソファでスマートフォンのAIに質問する人",
+      alt: "医院の受付の横で、院長がスマートフォンの検索結果を担当に見せる",
     },
     cardImage: {
       src: "/images/svc/aio-1.webp",
-      alt: "夜、ソファでスマートフォンのAIに質問する人",
+      alt: "医院の受付の横で、院長がスマートフォンの検索結果を担当に見せる",
     },
     name: "AIO運用代行",
     en: "AI Optimization × Owned Media",
@@ -697,11 +697,11 @@ export const services: Service[] = [
     seoTitle: "AIコンサルティング｜棚卸しから定着まで",
     image: {
       src: "/images/svc/ai-consulting-1.webp",
-      alt: "付箋で日々の業務を書き出し、AIに任せる作業を選ぶ社内の勉強会",
+      alt: "社内の研修で、講師の話を聞きながらノートパソコンで試す社員",
     },
     cardImage: {
       src: "/images/svc/ai-consulting-1.webp",
-      alt: "付箋で日々の業務を書き出し、AIに任せる作業を選ぶ社内の勉強会",
+      alt: "社内の研修で、講師の話を聞きながらノートパソコンで試す社員",
     },
     name: "AIコンサルティング",
     en: "AI Consulting",
@@ -852,11 +852,11 @@ export const services: Service[] = [
     seoTitle: "HP/LP制作｜公開後の集客から逆算して作る",
     image: {
       src: "/images/svc/web-production-1.webp",
-      alt: "2台のモニターでサイトの構成を組むデザイナーの机",
+      alt: "パソコンとスマートフォンの表示を並べて確かめる、デザイナーと同僚",
     },
     cardImage: {
       src: "/images/svc/web-production-1.webp",
-      alt: "2台のモニターでサイトの構成を組むデザイナーの机",
+      alt: "パソコンとスマートフォンの表示を並べて確かめる、デザイナーと同僚",
     },
     name: "HP/LP制作",
     en: "Website & LP Production",

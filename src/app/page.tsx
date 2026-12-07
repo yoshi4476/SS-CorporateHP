@@ -233,7 +233,7 @@ export default function Home() {
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Image src="/images/svc/system-development-3.webp" alt="打ち合わせの机で、業務のつながりを紙に図で描き出す手元" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+                <Image src="/images/svc/system-development-3.webp" alt="白い机で、開発の担当と依頼主がタブレットの画面の案を指でたどって決める" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
               </figure>
             </Reveal>
           </div>
@@ -295,7 +295,7 @@ export default function Home() {
             <figure className="group relative mx-auto mt-14 aspect-[16/9] max-w-6xl overflow-hidden rounded-[2rem] shadow-lift md:mt-20 md:aspect-[21/9]">
               <Photo
                 src="/images/scene-vision.webp"
-                alt="明るいオフィスで、施策を数字で話し合うチーム"
+                alt="机の上の、印刷した月次の報告書のグラフと付箋"
                 sizes="(min-width: 1280px) 1152px, calc(100vw - 2.5rem)"
                 className="object-cover object-[50%_40%] transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]"
               />
@@ -420,7 +420,7 @@ export default function Home() {
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Image src="/images/scene-aio.webp" alt="スマートフォンでAIに質問する手元" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[45%_center]" />
+                <Image src="/images/scene-aio.webp" alt="通勤の電車で、スマートフォンのAIに質問して答えを読む会社員" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[45%_center]" />
               </figure>
             </Reveal>
           </div>
@@ -638,7 +638,7 @@ export default function Home() {
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Image src="/images/scene-process.webp" alt="店舗の経営者と、施策の進め方を話し合う担当者" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+                <Image src="/images/scene-process.webp" alt="オンラインの相談で、画面の相手の話をメモに取る当社の担当" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
               </figure>
             </Reveal>
           </div>
@@ -675,7 +675,7 @@ export default function Home() {
               </div>
               <div className="flex flex-col gap-3 md:items-end">
                 <figure className="relative mb-2 aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-card md:max-w-sm">
-                  <Image src="/images/scene-subsidy.webp" alt="経営者と担当者が、申請書類を一緒に確かめる様子" fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />
+                  <Image src="/images/scene-subsidy.webp" alt="申請書の下書きに赤を入れる、社長と当社の担当の手元" fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />
                 </figure>
                 <Link
                   href="/services/ai-subsidy"
