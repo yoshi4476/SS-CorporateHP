@@ -42,7 +42,7 @@ export default function SelfCheckBand() {
             </ul>
             <figure className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-white/10 lg:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/selfcheck.webp" alt="明るいオフィスで、ノートパソコンに映したグラフの画面を確かめる女性" loading="lazy" className="h-full w-full object-cover" />
+              <img src="/images/selfcheck.webp" alt="パソコンとスマートフォンで、サイトの表示を確かめる" loading="lazy" className="h-full w-full object-cover" />
             </figure>
           </Reveal>
 
