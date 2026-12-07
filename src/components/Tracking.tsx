@@ -89,6 +89,7 @@ function classify(href: string, text: string): [Kind, string] | null {
     const q1 = u.searchParams.get("q1");
     return ["tool", q1 ? `keiri-check-q1-${q1 === "1" ? "yes" : "no"}` : "keiri-check"];
   }
+  if (self && u.pathname === "/tools/sysdev-check") return ["tool", "sysdev-check"];
   if (self && u.hash === "#selfcheck") return ["tool", "selfcheck"];
   if (u.hostname === "ai.7senses.co.jp") {
     const m = /^\/tools\/([a-z0-9-]+)\/?$/.exec(u.pathname);

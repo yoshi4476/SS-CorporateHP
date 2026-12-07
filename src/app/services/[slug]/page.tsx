@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "@/components/Link";
 import DevRecord from "@/components/DevRecord";
-import { SysdevDomains, SysdevCost } from "@/components/SysdevHub";
+import { SysdevDomains, SysdevCost, SysdevTools } from "@/components/SysdevHub";
 import MediaShowcase from "@/components/MediaShowcase";
 import KeiriTwoTracks from "@/components/KeiriTwoTracks";
 import Photo from "@/components/Photo";
@@ -673,6 +673,7 @@ export default async function ServicePage({ params }: Props) {
 
       {/* 進め方（段階図） */}
       {service.slug === "system-development" && <SysdevCost />}
+      {service.slug === "system-development" && <SysdevTools from="/services/system-development" />}
 
       <section id="flow" className={`scroll-mt-24 py-20 md:py-24 ${service.slug === "meo" ? "bg-mist" : ""}`} aria-labelledby="flow-heading" data-area="進め方" data-area-id="flow">
         <div className="mx-auto max-w-7xl px-5">

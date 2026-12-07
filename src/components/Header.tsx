@@ -20,6 +20,8 @@ const DIAGNOSIS_NOTE = "簡易的なチェックのため、正確な情報や�
 // 検索での表示の約8割は経理ブログの記事（GSC の page 次元で84%・2026-10）なのに、無料ツールは
 // AIO・MEO の診断だけだった。自社の経理チェックを先頭に置き、AI集客ラボの診断はその後ろにまとめる
 const KEIRI_CHECK = { name: "経理、外に出すべき？5問のセルフチェック", spec: "無料・登録不要", href: "/tools/keiri-check" };
+// システム開発を主役にした（2026-12-07）ので、作るか市販かの診断を先頭に置く
+const SYSDEV_CHECK = { name: "作るか、市販で足りるか（5問の診断）", spec: "無料・登録不要", href: "/tools/sysdev-check" };
 
 // URLを入れる診断を先頭に。LPの入力欄へ直接飛び、どこから来たかを src で残す
 const WEB_CHECKS = [
@@ -208,7 +210,15 @@ export default function Header() {
                 </span>
                 <div className="invisible absolute right-0 top-full w-[22rem] pt-1 opacity-0 transition-all duration-200 group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                   <div className="max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border border-line bg-raise p-2 shadow-lift">
-                    <p className="px-4 pb-1 pt-2 text-xs font-bold text-gold-deep">経理</p>
+                    <p className="px-4 pb-1 pt-2 text-xs font-bold text-pulse">システム開発</p>
+                    <Link
+                      href={SYSDEV_CHECK.href}
+                      className="flex items-baseline justify-between gap-3 rounded-xl bg-pulse/5 px-4 py-3 transition-colors hover:bg-mist"
+                    >
+                      <span className="text-sm font-bold text-ink">{SYSDEV_CHECK.name}</span>
+                      <span className="shrink-0 text-xs text-slate">{SYSDEV_CHECK.spec}</span>
+                    </Link>
+                    <p className="mt-2 border-t border-line px-4 pb-1 pt-3 text-xs font-bold text-gold-deep">経理</p>
                     <Link
                       href={KEIRI_CHECK.href}
                       className="flex items-baseline justify-between gap-3 rounded-xl bg-gold-tint px-4 py-3 transition-colors hover:bg-mist"
@@ -375,8 +385,14 @@ export default function Header() {
               <div className="border-t border-white/10 pt-6">
                 <p className="eyebrow !text-aqua">無料セルフチェック</p>
                 <Link
+                  href={SYSDEV_CHECK.href}
+                  className="tap mt-3 block font-bold text-aqua transition-colors hover:text-white"
+                >
+                  {SYSDEV_CHECK.name}（{SYSDEV_CHECK.spec}）
+                </Link>
+                <Link
                   href={KEIRI_CHECK.href}
-                  className="tap mt-3 font-bold text-aqua transition-colors hover:text-white"
+                  className="tap mt-2 block font-bold text-aqua transition-colors hover:text-white"
                 >
                   {KEIRI_CHECK.name}（{KEIRI_CHECK.spec}）
                 </Link>
