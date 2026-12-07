@@ -3,7 +3,7 @@
 // 経理のセルフチェック本体。答えは画面の中だけで持ち、どこにも送らない（個人情報を取らない）。
 // 計測は「始めた・結果まで見た・相談へ進んだ」の3つだけ送り、記事→チェック→相談の流れを数える。
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/components/Tracking";
 import { entrySearch } from "@/lib/entry";

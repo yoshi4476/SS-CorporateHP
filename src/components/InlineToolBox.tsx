@@ -5,7 +5,7 @@
 // 押す前に何を聞かれるか分からず、スマホでは見出しが「出すべ/き？」と割れ、記事の要点を読んでいる途中に割り込んでいた。
 // 1問目をその場で見せ、「はい・いいえ」を押すとその答えを持ったまま続きの4問へ進む。
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useRef } from "react";
 import { track } from "@/components/Tracking";
 import { QUESTIONS, TOOL_ID } from "@/lib/keiriCheck";

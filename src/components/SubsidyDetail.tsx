@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal, CountUp } from "@/components/motion";
 import { SectionHead } from "@/components/ui";
 import { subsidy, eligibility, scheme, cashflow } from "@/lib/subsidy";

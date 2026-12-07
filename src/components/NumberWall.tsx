@@ -187,7 +187,7 @@ export default function NumberWall() {
   ];
 
   return (
-    <div className="mt-14 grid gap-4 [word-break:auto-phrase] sm:grid-cols-2 lg:grid-cols-3">
+    <div className="m-rail mt-10 grid gap-4 [word-break:auto-phrase] sm:grid-cols-2 md:mt-14 lg:grid-cols-3">
       {tiles.map((t, i) => (
         <Reveal key={t.label} delay={(i % 3) * 0.08} className="h-full">
           <div className="flex h-full flex-col rounded-2xl border border-white/12 bg-white/[0.04] p-6 md:p-7">

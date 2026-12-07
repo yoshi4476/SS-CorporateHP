@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { SectionHead } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 

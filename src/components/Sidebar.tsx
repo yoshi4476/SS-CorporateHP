@@ -4,7 +4,7 @@
 // ページリンク + トップページ全セクションへのリンクを常時表示。
 // 現在地はブルーのドットで点灯。
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { site } from "@/lib/site";
 

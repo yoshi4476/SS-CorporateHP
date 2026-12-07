@@ -5,7 +5,7 @@
 // 長いページでは、読み終えるまでCTAが出てこないと申し込みに繋がらない。
 // 画面下に追従するバーを出し、最後のCTAが見えたら引っ込める。
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
 
 export function StickyCta({

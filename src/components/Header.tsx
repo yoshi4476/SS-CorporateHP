@@ -5,7 +5,7 @@
 // 開閉で背面スクロールをロックし、項目はスタッガーで立ち上がる。
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { services } from "@/lib/services";

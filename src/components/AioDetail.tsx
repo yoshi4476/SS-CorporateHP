@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal, CountUp } from "@/components/motion";
 import { SectionHead, Rich, FlowSteps } from "@/components/ui";
 import {

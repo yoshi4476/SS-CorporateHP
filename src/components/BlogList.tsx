@@ -6,7 +6,7 @@
 // 絞り込みと段階表示はブラウザ側で完結させ、静的書き出しのままにしている。
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useMemo, useState } from "react";
 import { Reveal } from "@/components/motion";
 

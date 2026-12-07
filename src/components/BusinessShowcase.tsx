@@ -1,5 +1,5 @@
 import Photo from "@/components/Photo";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal } from "@/components/motion";
 import { services } from "@/lib/services";
 
@@ -7,18 +7,19 @@ import { services } from "@/lib/services";
 // 先頭は全幅、次に2枚ずつ2段、最後に3枚。8事業でも最終行に穴が空かない。
 
 const SPAN = ["lg:col-span-6", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-3", "lg:col-span-2", "lg:col-span-2", "lg:col-span-2"];
-const HEIGHT = ["h-[420px] md:h-[460px]", "h-[340px]", "h-[340px]", "h-[340px]", "h-[340px]", "h-[300px]", "h-[300px]", "h-[300px]"];
+// スマホは2列の小さいカード（縦に7枚で約2,500pxあった）。先頭だけ全幅
+const HEIGHT = ["h-[280px] md:h-[460px]", "h-[190px] md:h-[340px]", "h-[190px] md:h-[340px]", "h-[190px] md:h-[340px]", "h-[190px] md:h-[340px]", "h-[190px] md:h-[300px]", "h-[190px] md:h-[300px]", "h-[190px] md:h-[300px]"];
 
 export default function BusinessShowcase() {
   return (
-    <div className="grid gap-4 lg:grid-cols-6">
+    <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-6">
       {services.map((s, i) => {
         const featured = i === 0;
         return (
           <Reveal
             key={s.slug}
             delay={(i % 3) * 0.08}
-            className={`${SPAN[i] ?? "lg:col-span-2"} min-w-0`}
+            className={`${featured ? "col-span-2" : "col-span-1 md:col-span-2"} ${SPAN[i] ?? "lg:col-span-2"} min-w-0`}
           >
             <Link
               href={`/services/${s.slug}`}
@@ -69,30 +70,30 @@ export default function BusinessShowcase() {
               {/* 右上の丸ボタン */}
               <span
                 aria-hidden
-                className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/35 text-white transition-all duration-500 group-hover:border-aqua group-hover:bg-aqua group-hover:text-ink md:right-6 md:top-6"
+                className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/35 md:h-11 md:w-11 text-white transition-all duration-500 group-hover:border-aqua group-hover:bg-aqua group-hover:text-ink md:right-6 md:top-6"
               >
                 <svg width="16" height="16" viewBox="0 0 14 14" className="transition-transform duration-500 group-hover:-rotate-45">
                   <path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" strokeWidth="1.6" />
                 </svg>
               </span>
 
-              <div className="relative p-6 md:p-8">
+              <div className={`relative ${featured ? "p-6" : "p-4"} md:p-8`}>
                 <h3
                   className={`mt-2 font-black leading-snug text-white ${
-                    featured ? "text-2xl md:text-4xl" : "text-xl md:text-2xl"
+                    featured ? "text-2xl md:text-4xl" : "text-[15px] sm:text-xl md:text-2xl"
                   }`}
                 >
                   {s.name}
                 </h3>
                 <p
                   className={`mt-3 max-w-xl leading-7 text-white/75 ${
-                    featured ? "text-sm md:text-base" : "text-xs md:text-sm"
+                    featured ? "text-sm md:text-base" : "hidden text-xs md:block md:text-sm"
                   }`}
                 >
                   {featured ? s.lead : s.short}
                 </p>
                 {s.price && (
-                  <p className="mt-4 inline-block rounded-full border border-white/25 px-3 py-1 text-xs font-bold text-white/80">
+                  <p className={`mt-4 rounded-full border border-white/25 px-3 py-1 text-xs font-bold text-white/80 ${featured ? "inline-block" : "hidden md:inline-block"}`}>
                     {s.price.split(" /")[0]}
                   </p>
                 )}

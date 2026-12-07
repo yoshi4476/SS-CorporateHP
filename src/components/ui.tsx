@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal, CountUp } from "@/components/motion";
 import WaveText from "@/components/WaveText";
 import { services } from "@/lib/services";
@@ -143,7 +143,7 @@ export function StatTile({ metric, delay = 0 }: { metric: Metric; delay?: number
 
 export function FlowSteps({ steps }: { steps: { title: string; body: string }[] }) {
   return (
-    <ol className="grid gap-4 md:grid-cols-4">
+    <ol className="m-rail grid gap-4 md:grid-cols-4">
       {steps.map((s, i) => (
         <li key={s.title} className="h-full">
           <Reveal delay={i * 0.1} className="h-full">

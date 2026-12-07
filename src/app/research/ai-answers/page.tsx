@@ -1,7 +1,7 @@
 // 自動配置: 管制塔の scripts/research_publish.py が置く（直接編集しない）。
 // 中身は src/content/research/ai-answers.json（管制塔が聞き取り調査から書き出す）。
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import JsonLd from "@/components/JsonLd";
 import CiteCopy from "@/components/CiteCopy";
 import { breadcrumbSchema } from "@/lib/schema";

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
+import DevRecord from "@/components/DevRecord";
+import { SysdevDomains, SysdevCost } from "@/components/SysdevHub";
 import MediaShowcase from "@/components/MediaShowcase";
 import KeiriTwoTracks from "@/components/KeiriTwoTracks";
 import Photo from "@/components/Photo";
@@ -136,7 +138,8 @@ export default async function ServicePage({ params }: Props) {
               <Reveal delay={0.06}>
                 <p aria-hidden className="eyebrow !text-aqua" />
                 <h1 className="mt-4 max-w-3xl text-3xl font-black leading-normal md:text-6xl md:leading-snug">
-                  {service.name}
+                  {/* システム開発のページは「大阪のシステム開発会社」の拠点（構成の見直し案 2026-12-07） */}
+                  {service.slug === "system-development" ? "大阪のシステム開発" : service.name}
                 </h1>
                 <p className="mt-7 max-w-2xl text-xl font-bold leading-10 text-white md:text-2xl md:leading-[1.9]">
                   {service.lead}
@@ -209,6 +212,11 @@ export default async function ServicePage({ params }: Props) {
                       棚卸しシートを受け取る (無料)
                     </a>
                   )}
+                  {service.slug === "system-development" && (
+                    <a href="#dev-record" className="rounded-full border border-white/35 px-8 py-4 text-center text-sm font-bold text-white transition-colors hover:border-aqua hover:text-aqua">
+                      開発の実績を見る
+                    </a>
+                  )}
                   {service.slug === "ai-subsidy" && (
                     <a
                       href={site.lpUrl}
@@ -258,6 +266,10 @@ export default async function ServicePage({ params }: Props) {
           </div>
         </section>
       )}
+
+      {/* システム開発だけ: 自社で作って動かしている製品（証拠）と、作れるものの3つの分野 */}
+      {service.slug === "system-development" && <DevRecord examples={false} />}
+      {service.slug === "system-development" && <SysdevDomains />}
 
       {/* 用途・依頼内容・適した業種 */}
       {(service.useCase || service.menu || service.industries) && (
@@ -324,7 +336,7 @@ export default async function ServicePage({ params }: Props) {
             {service.industries && (
               <div className="mt-10">
                 <p className="eyebrow">適している業種</p>
-                <div className="mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+                <div className="m-rail mt-5 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
                   {service.industries.map((ind, i) => (
                     <Reveal key={ind.name} delay={(i % 4) * 0.08}>
                       <article className="group h-full overflow-hidden rounded-2xl border border-line bg-white shadow-card">
@@ -463,7 +475,7 @@ export default async function ServicePage({ params }: Props) {
             </figure>
           </Reveal>
           {/* 4つなら2×2（3列だと1枚だけ次の段に残り、右が空く） */}
-          <ol className={`mt-6 grid gap-5 md:grid-cols-2 ${service.points.length === 4 ? "" : "lg:grid-cols-3"}`}>
+          <ol className={`m-rail mt-6 grid gap-5 md:grid-cols-2 ${service.points.length === 4 ? "" : "lg:grid-cols-3"}`}>
             {service.points.map((p, i) => (
               <li key={p.title} className="h-full">
                 <Reveal delay={i * 0.08} className="h-full">
@@ -493,7 +505,7 @@ export default async function ServicePage({ params }: Props) {
               title="実際の取り組み例"
               lead="どんな状況で、何をして、どう変わったか。代表的なケースをご紹介します。"
             />
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+            <div className="m-rail mt-12 grid gap-5 lg:grid-cols-3">
               {service.examples.map((ex, i) => (
                 <Reveal key={ex.situation} delay={i * 0.09}>
                   <article className="flex h-full flex-col rounded-3xl border border-line bg-white p-7 shadow-card md:p-8">
@@ -535,7 +547,7 @@ export default async function ServicePage({ params }: Props) {
             title="プロの視点で、深掘りする"
             lead={`${service.name}で成果を出すために、知っておいてほしいことがあります。`}
           />
-          <div className="mt-14 grid gap-14">
+          <div className="mt-10 grid gap-10 md:mt-14 md:gap-14">
             {service.insights.map((ins, i) => (
               <Reveal key={ins.title}>
                 <article
@@ -544,14 +556,14 @@ export default async function ServicePage({ params }: Props) {
                   }`}
                 >
                   <div className="md:[direction:ltr]">
-                    <p className="num text-6xl font-bold text-gold/40 md:text-8xl" aria-hidden>
+                    <p className="num text-4xl font-bold text-gold/40 md:text-8xl" aria-hidden>
                       {String(i + 1).padStart(2, "0")}
                     </p>
                     <h3 className="mt-2 border-l-4 border-pulse pl-5 text-xl font-bold leading-relaxed md:text-2xl">
                       {ins.title}
                     </h3>
                   </div>
-                  <p className="rounded-2xl border border-line bg-white p-7 text-[15px] leading-[1.9] text-slate shadow-card md:p-10 md:text-base md:leading-10 md:[direction:ltr]">
+                  <p className="rounded-2xl border border-line bg-white p-5 text-[15px] leading-[1.9] text-slate shadow-card md:p-10 md:text-base md:leading-10 md:[direction:ltr]">
                     <Rich text={ins.body} />
                   </p>
                 </article>
@@ -660,6 +672,8 @@ export default async function ServicePage({ params }: Props) {
       <PhotoBand src={svcPhoto(service.slug, 6)} alt={`${service.name}の仕事が順に流れていく様子のイメージ`} />
 
       {/* 進め方（段階図） */}
+      {service.slug === "system-development" && <SysdevCost />}
+
       <section id="flow" className={`scroll-mt-24 py-20 md:py-24 ${service.slug === "meo" ? "bg-mist" : ""}`} aria-labelledby="flow-heading" data-area="進め方" data-area-id="flow">
         <div className="mx-auto max-w-7xl px-5">
           <SectionHead id="flow-heading" title={service.slug === "keiri-bpo" ? "ご依頼から開始までの流れ" : "ご支援の流れ"} />

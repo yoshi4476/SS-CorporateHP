@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import entities from "@/lib/entities.json";
-import Link from "next/link";
+import Link from "@/components/Link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 // 記事は検索から着地する。motion の Reveal は opacity:0 で始めるため、JSが動くまで

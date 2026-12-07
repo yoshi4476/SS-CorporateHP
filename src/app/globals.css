@@ -879,11 +879,31 @@ mark.marker-aqua {
 }
 
 /* Reveal（motion.tsx）。最初の描画では隠さず、JSが動いてから画面外の要素にだけ .rv を付ける */
-.rv { opacity: 0; transform: perspective(900px) translateY(32px) rotateX(9deg); }
+/* 以前は 32px 下から 9度傾けて 0.8秒で出していた。全部の節が傾いて出るので読む前に待たされる（構成の見直し案 2026-12-07）。
+   傾きをやめ、少し上がるだけにして短くする */
+/* スマホで横に送る列（事例・数字・要点・進め方・開発の実績）。縦に積むとトップが 30,000px を超えていた（2026-12-07 の実測）。
+   次の札の端を見せて続きがあると分かるようにする。md 以上では付けた要素の grid がそのまま効く。
+   列の中の札は横に隠れていると「出てくる動き」が止まって見えないので、動きを付けない */
+@media (max-width: 767px) {
+  .m-rail {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 1.25rem;
+    margin-inline: -1.25rem;
+    padding: 0 1.25rem 0.75rem;
+    scrollbar-width: thin;
+  }
+  .m-rail > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .m-rail .rv { opacity: 1; transform: none; }
+}
+
+.rv { opacity: 0; transform: translateY(12px); }
 .rv.is-in {
   opacity: 1;
   transform: none;
-  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
 

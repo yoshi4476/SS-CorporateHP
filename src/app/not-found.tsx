@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 import WaveText from "@/components/WaveText";

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/Link";
 import SplitText from "@/components/SplitText";
 import HeroVideo from "@/components/HeroVideo";
 
@@ -248,7 +248,7 @@ export default function Home() {
               </figure>
             </Reveal>
           </div>
-          <ol className="mt-12 grid gap-5 md:grid-cols-2">
+          <ol className="m-rail mt-10 grid gap-5 md:mt-12 md:grid-cols-2">
             {SYSDEV_POINTS.map((p, i) => (
               <li key={p.title} className="h-full">
                 <Reveal delay={i * 0.08} className="h-full">
@@ -401,7 +401,7 @@ export default function Home() {
             </div>
           </div>
           <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
-            <Reveal delay={0.05} className="grid grid-cols-2 gap-6 rounded-2xl border border-line bg-raise p-6 shadow-card md:p-8">
+            <Reveal delay={0.05} className="grid grid-cols-2 gap-3 rounded-2xl border border-line bg-raise p-5 shadow-card md:gap-6 md:p-8">
               <GaugeDonut value={86.5} label="SEO運用の契約継続率" sub="契約74件・1年以内の解約で判定" />
               <GaugeDonut value={87} label="上位3位以内 到達率" sub="主要キーワード・90日" />
             </Reveal>
@@ -512,7 +512,7 @@ export default function Home() {
             lead="規模も業種も違う3社。共通しているのは、==施策を数字で設計し、数字で報告した==ことです。"
           />
           <p className="mt-3 text-xs text-slate">※ 写真はイメージです（支援先の写真ではありません）。</p>
-          <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          <div className="m-rail mt-12 grid gap-6 lg:grid-cols-3">
             {cases.map((cs, i) => (
               <Reveal key={cs.industry} delay={(i % 3) * 0.09}>
                 <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-raise shadow-card">

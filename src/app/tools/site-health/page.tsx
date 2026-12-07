@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/Link";
 import JsonLd from "@/components/JsonLd";
 import SiteHealth from "@/components/SiteHealth";
 import { breadcrumbSchema, faqSchema } from "@/lib/schema";

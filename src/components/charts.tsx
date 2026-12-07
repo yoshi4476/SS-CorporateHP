@@ -60,8 +60,8 @@ export function GaugeDonut({
   const R = 62;
   const C = 2 * Math.PI * R;
   return (
-    <figure className="flex flex-col items-center text-center">
-      <div className="relative h-40 w-40">
+    <figure className="flex min-w-0 flex-col items-center text-center">
+      <div className="relative h-28 w-28 sm:h-40 sm:w-40">
         <svg viewBox="0 0 160 160" className="h-full w-full -rotate-90" role="img" aria-label={`${label} ${value}${suffix}`}>
           <circle cx="80" cy="80" r={R} fill="none" stroke="#dfe6f0" strokeWidth="14" />
           <motion.circle
@@ -85,7 +85,7 @@ export function GaugeDonut({
             </linearGradient>
           </defs>
         </svg>
-        <p className="absolute inset-0 flex items-center justify-center text-3xl font-bold">
+        <p className="absolute inset-0 flex items-center justify-center text-2xl font-bold sm:text-3xl">
           <CountUp value={value} suffix={suffix} />
         </p>
       </div>

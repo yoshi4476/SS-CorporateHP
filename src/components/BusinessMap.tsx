@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal } from "@/components/motion";
 import { services, areas as PILLARS } from "@/lib/services";
 
@@ -18,12 +18,12 @@ const TONE = {
 export default function BusinessMap() {
   return (
     <figure aria-labelledby="business-map-caption" className="[word-break:auto-phrase]">
-      <ul className="grid gap-5 lg:grid-cols-3 lg:items-stretch">
+      <ul className="m-rail grid gap-5 lg:grid-cols-3 lg:items-stretch">
         {PILLARS.map((p, pi) => {
           const list = services.filter((s) => s.group === p.group);
           const t = TONE[p.group];
           return (
-            <li key={p.group} className="min-w-0">
+            <li key={p.group} className={`min-w-0 ${t.dark ? "max-md:order-first" : ""}`}>
               <Reveal
                 delay={pi * 0.08}
                 className={`relative flex h-full flex-col overflow-hidden rounded-3xl p-6 md:p-8 ${

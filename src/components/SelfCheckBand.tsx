@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal } from "@/components/motion";
 import { diagnostics } from "@/lib/aio";
 import AioScan from "@/components/AioScan";
@@ -22,7 +22,7 @@ export default function SelfCheckBand() {
             "radial-gradient(ellipse 55% 75% at 82% 15%, rgb(28 63 124 / 0.55), transparent 62%), radial-gradient(ellipse 45% 60% at 10% 92%, rgb(116 199 214 / 0.12), transparent 62%)",
         }}
       />
-      <div className="relative mx-auto max-w-7xl px-5 py-20 md:py-28">
+      <div className="relative mx-auto max-w-7xl px-5 py-16 md:py-28">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.35fr] lg:items-start lg:gap-14">
           <Reveal>
             <p className="eyebrow !text-aqua">無料セルフチェック</p>
@@ -64,7 +64,7 @@ export default function SelfCheckBand() {
                     <span className="text-lg font-bold text-white group-hover:text-aqua">{SITE_HEALTH.name}</span>
                     <span className="rounded-full border border-white/30 px-2.5 py-0.5 text-xs font-medium text-white/70">{SITE_HEALTH.spec}</span>
                   </span>
-                  <span className="mt-2 block text-sm leading-7 text-white/70">{SITE_HEALTH.body}</span>
+                  <span className="mt-2 hidden text-sm leading-7 text-white/70 md:block">{SITE_HEALTH.body}</span>
                 </span>
                 <span
                   aria-hidden
@@ -90,6 +90,7 @@ export default function SelfCheckBand() {
                 <AioScan src="corp_top_selfcheck" dark />
               </div>
             </Reveal>
+            <div className="m-rail grid gap-4">
             {diagnostics.map((d, i) => (
               <Reveal key={d.name} delay={0.12 + i * 0.06}>
                 <a
@@ -106,7 +107,7 @@ export default function SelfCheckBand() {
                         {d.spec}
                       </span>
                     </span>
-                    <span className="mt-2 block text-sm leading-7 text-white/70">{d.body}</span>
+                    <span className="mt-2 hidden text-sm leading-7 text-white/70 md:block">{d.body}</span>
                   </span>
                   <span
                     aria-hidden
@@ -119,6 +120,7 @@ export default function SelfCheckBand() {
                 </a>
               </Reveal>
             ))}
+            </div>
 
             <Reveal delay={0.3}>
               <p className="mt-2 text-sm leading-7 text-white/60">

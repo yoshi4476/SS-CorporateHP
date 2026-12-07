@@ -4,7 +4,7 @@
 // Content-Type を text/plain にすることでCORSのプリフライトを回避し、
 // レスポンス ({"ok":true}) を読んで成功/失敗を判定できる。
 
-import Link from "next/link";
+import Link from "@/components/Link";
 import { useEffect, useRef, useState } from "react";
 import { services } from "@/lib/services";
 import { sheet } from "@/lib/bpo";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/Link";
 import { Reveal } from "@/components/motion";
 import { services } from "@/lib/services";
 import { rakushift } from "@/lib/rakushift";
@@ -16,12 +16,12 @@ const PRODUCTS = [
   { href: "/services/keiri-bpo", name: "経理システム（セルフ版）", kind: "記帳から年末調整までの業務システム", body: "当社の経理BPOの担当者が毎日使っているシステムです（開発：YW／CONFLUX PARTNERS）。" },
 ];
 
-// スマホは横に送る1列（次の札の端を見せて、続きがあると分かるようにする）。縦に6枚並べると約2,100pxあった。
-// 1枚ずつ出てくる動きは、横に隠れた札では止まって見えなくなるので、列全体に1つだけ付ける
-const ROW = "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0";
-const CELL = "w-[82%] shrink-0 snap-start md:w-auto";
+// スマホは横に送る1列（globals.css の .m-rail）。縦に6枚並べると約2,100pxあった
+const ROW = "m-rail grid gap-5 md:grid-cols-3";
+const CELL = "min-w-0";
 
-export default function DevRecord() {
+// examples=false: 事業ページ（取り組み例の節が別にある）では自社プロダクトだけを出す
+export default function DevRecord({ examples = true }: { examples?: boolean }) {
   return (
     <section id="dev-record" data-area="開発の実績" data-area-id="dev-record" className="scroll-mt-24 border-b border-line bg-paper py-14 md:py-24" aria-labelledby="dev-record-heading">
       <div className="mx-auto max-w-7xl px-5">
@@ -52,6 +52,7 @@ export default function DevRecord() {
         </ul>
         </Reveal>
 
+        {examples && (<>
         <Reveal delay={0.1}>
           <h3 className="mt-10 text-lg font-black md:mt-14 md:text-xl">業務システムの取り組み例</h3>
         </Reveal>
@@ -74,6 +75,7 @@ export default function DevRecord() {
         <p className="mt-4 text-xs leading-6 text-faint">
           ※ 守秘義務のため、お客様が特定される情報は伏せています。近い業種の事例は、無料相談でご案内します。
         </p>
+        </>)}
       </div>
     </section>
   );
