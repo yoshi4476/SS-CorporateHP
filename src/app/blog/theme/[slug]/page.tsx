@@ -38,7 +38,7 @@ export default async function ThemePage({ params }: Props) {
         data={[
           breadcrumbSchema([
             { name: "トップ", path: "/" },
-            { name: "経理BPOブログ", path: "/blog" },
+            { name: t.sysdev ? "システム開発ブログ" : "経理BPOブログ", path: "/blog" },
             { name: "テーマから探す", path: "/blog/theme" },
             { name: t.name, path: `/blog/theme/${t.slug}` },
           ]),
@@ -67,7 +67,7 @@ export default async function ThemePage({ params }: Props) {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <nav aria-label="パンくず" className="text-xs text-slate">
-              <Link href="/blog" className="hover:text-pulse">経理BPOブログ</Link>
+              <Link href="/blog" className="hover:text-pulse">{t.sysdev ? "システム開発ブログ" : "経理BPOブログ"}</Link>
               <span className="mx-2">/</span>
               <Link href="/blog/theme" className="hover:text-pulse">テーマから探す</Link>
             </nav>
@@ -156,8 +156,9 @@ export default async function ThemePage({ params }: Props) {
               </li>
             ))}
           </ul>
-          <Link href="/contact" data-entry-s="keiri-bpo" className="mt-10 inline-block rounded-full bg-pulse px-9 py-4 text-sm font-bold text-white shadow-glow">
-            経理の外注を無料で相談する
+          {/* システム開発の主題はシステム開発の相談へ。経理の主題は今までどおり経理の相談 */}
+          <Link href="/contact" data-entry-s={t.sysdev ? "system-development" : "keiri-bpo"} className="mt-10 inline-block rounded-full bg-pulse px-9 py-4 text-sm font-bold text-white shadow-glow">
+            {t.sysdev ? "システム開発を無料で相談する" : "経理の外注を無料で相談する"}
           </Link>
         </div>
       </section>

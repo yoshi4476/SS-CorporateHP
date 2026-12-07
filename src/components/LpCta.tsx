@@ -15,6 +15,7 @@ export function StickyCta({
   download = false,
   endId = "lp-end-cta",
   entryFrom,
+  entryS,
 }: {
   label?: string;
   note?: string;
@@ -25,6 +26,8 @@ export function StickyCta({
   endId?: string;
   /** セルフチェックへ渡す出どころ（src/lib/entry.ts の data-entry-from） */
   entryFrom?: string;
+  /** 相談フォームで選んで開くご相談内容（src/lib/entry.ts の data-entry-s。システム開発の記事は system-development） */
+  entryS?: string;
 }) {
   const [show, setShow] = useState(false);
   const sentinel = useRef<HTMLSpanElement>(null);
@@ -72,6 +75,7 @@ export function StickyCta({
             <Link
               href={href}
               data-entry-from={entryFrom}
+              data-entry-s={entryS}
               className="shrink-0 rounded-full bg-pulse px-6 py-3 text-xs font-bold text-white shadow-glow"
             >
               {label}

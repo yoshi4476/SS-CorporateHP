@@ -1,4 +1,4 @@
-import { posts, type BlogPost } from "@/lib/blog";
+import { posts, isSysdev, type BlogPost } from "@/lib/blog";
 
 /**
  * 主題ごとのまとめページ（/blog/theme/<slug>）。
@@ -14,6 +14,9 @@ export type Theme = {
   pillar: RegExp; // まず読む1本を題名で選ぶ。当たらなければ一番古い記事
   lead: string;
   photo: string;
+  /** システム開発の主題か。経理の主題はシステム開発の記事を拾わない（題名の「システム」「ツール」で
+      「経理の自動化・ツール」に入っていた）。システム開発の主題はシステム開発の記事だけを拾い、相談もシステム開発へ渡す */
+  sysdev?: boolean;
 };
 
 export const THEMES: Theme[] = [
@@ -73,6 +76,15 @@ export const THEMES: Theme[] = [
     lead: "個人事業主・フリーランス・小さな店の経理。帳簿の付け方、青色申告、外注するならいつからか。少人数で回すための記事をまとめています。",
     photo: "/images/shelf/bookkeeping-1.webp",
   },
+  {
+    slug: "system-dev",
+    name: "システム開発の費用・外注",
+    match: /./,
+    pillar: /^システム開発の費用/,
+    lead: "業務システム・予約や在庫の仕組み・Webアプリを外に頼むときの費用の目安、見積もりの見方、開発会社の選び方。市販のツールで足りるかの見極めから、発注して動かすまでの記事をまとめています。",
+    photo: "/images/svc/system-development-1.webp",
+    sysdev: true,
+  },
 ];
 
 export const MIN_POSTS = 5;
@@ -80,7 +92,7 @@ export const MIN_POSTS = 5;
 export type ThemeView = Theme & { pillarPost: BlogPost; rest: BlogPost[]; count: number };
 
 export function themeView(t: Theme): ThemeView | undefined {
-  const list = posts.filter((p) => t.match.test(p.title));
+  const list = posts.filter((p) => isSysdev(p) === Boolean(t.sysdev) && t.match.test(p.title));
   if (list.length < MIN_POSTS) return undefined;
   const pillarPost =
     list.find((p) => t.pillar.test(p.title)) ?? [...list].sort((a, b) => (a.date < b.date ? -1 : 1))[0];

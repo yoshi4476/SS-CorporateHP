@@ -26,6 +26,8 @@ import {
   splitAfterLead,
   splitAfterFirstSection,
   wantsKeiriCheck,
+  isSysdev,
+  blogNameOf,
   thumbOf,
 } from "@/lib/blog";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -67,6 +69,14 @@ const MID_COPY: Record<string, { kicker: string; title: string; body: string; bu
     title: "どの作業から減らすかを、現状を伺って決めます",
     body: "いまの手順を伺い、AIや仕組みで減らせる作業と、人が判断する作業を分けるところから始めます。相談は無料です。",
     button: "無料で相談する",
+  },
+  // システム開発の記事（2026-12-07〜）。サービスのページの「市販のツールで足りるなら、開発は不要です」と同じ立場で言う。
+  // 実績の数字は、管制塔の一次情報に登録された値が出るまで書かない
+  "system-development": {
+    kicker: "システムを外に頼むか迷っている方へ",
+    title: "作るべきか、市販のツールで足りるかから一緒に見極めます",
+    body: "いまの業務の流れと困りごとを伺い、開発が要る範囲・市販のツールで済む範囲・最初に作る範囲と費用の目安を、無料の相談で整理します。",
+    button: "システム開発を無料で相談する",
   },
 };
 
@@ -117,7 +127,9 @@ export default async function BlogDetailPage({ params }: Props) {
     : null;
   // 記事のテーマに合う事業へ渡す。法対応の記事も、行き着く先は外注の判断。
   // 以前はカテゴリがバックオフィスなら全部 AIコンサルへ渡しており、「バックオフィスBPOとは」の読者まで AI の案内を見ていた
-  const pick = keiri ? "keiri-bpo" : "ai-consulting";
+  // システム開発の記事はシステム開発の相談へ（経理のセルフチェック・棚卸しシートは出さない）
+  const sysdev = isSysdev(post);
+  const pick = sysdev ? "system-development" : keiri ? "keiri-bpo" : "ai-consulting";
   const svc = services.find((s) => s.slug === pick);
   const mid = MID_COPY[pick];
   const url = `${site.url}/blog/${post.slug}`;
@@ -183,7 +195,7 @@ export default async function BlogDetailPage({ params }: Props) {
           ...(faqSchema ? [faqSchema] : []),
           breadcrumbSchema([
             { name: "トップ", path: "/" },
-            { name: "経理BPOブログ", path: "/blog" },
+            { name: blogNameOf(post), path: "/blog" },
             { name: post.title, path: `/blog/${post.slug}` },
           ]),
         ]}
@@ -200,7 +212,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 </li>
                 <li aria-hidden>/</li>
                 <li>
-                  <Link href="/blog" className="tap hover:text-pulse">経理BPOブログ</Link>
+                  <Link href="/blog" className="tap hover:text-pulse">{blogNameOf(post)}</Link>
                 </li>
                 <li aria-hidden>/</li>
                 <li aria-current="page" className="text-ink">{post.title}</li>
@@ -278,7 +290,14 @@ export default async function BlogDetailPage({ params }: Props) {
             {/* 経理の記事では、追従バーを PDF からセルフチェックに替える。2026年10月（日本）、記事の PDF の保存は1回だけで
                 （file_download は自前と GA4 の自動計測で1回に2件ずつ記録される）、記事の中で最も押されていたのはセルフチェック
                 （表示297回・押下6回）だった。スマホで4ページの PDF を開くより、その場で答えるほうが進みやすい */}
-            {keiri ? (
+            {sysdev ? (
+              <StickyCta
+                label="無料で相談する"
+                note="作るか・市販で足りるかの見極めから"
+                entryS="system-development"
+                endId="article-end-cta"
+              />
+            ) : keiri ? (
               <StickyCta
                 label="5問で確かめる"
                 note="外に出せる範囲の目安・無料"
@@ -345,6 +364,36 @@ export default async function BlogDetailPage({ params }: Props) {
             )}
 
             <Reveal>
+              {sysdev ? (
+              <aside id="article-end-cta" data-area="読み終えた方へ" data-area-id="article-end-cta" className="mt-14 overflow-hidden rounded-3xl bg-ink px-7 py-8 text-paper md:px-10">
+                {/* システム開発の記事は経理の棚卸しシートではなく、システム開発の相談とサービスの内容へ渡す */}
+                <p className="text-xs font-bold tracking-widest text-gold-bright">読み終えた方へ</p>
+                <h2 className="mt-3 text-lg font-black leading-snug md:text-xl">
+                  開発が要るか、市販のツールで足りるか
+                </h2>
+                <p className="mt-3 text-[15px] leading-[1.9] text-paper/70">
+                  業務の流れと困りごとを伺い、作る範囲・既存のツールで済む範囲・最初に作る範囲と費用の目安を整理します。要件が固まっていない段階でも構いません。
+                </p>
+                <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <Link
+                    href="/contact"
+                    data-entry-s="system-development"
+                    data-cta="article_end_contact"
+                    className="tap inline-flex items-center gap-2 rounded-full bg-gold-bright px-6 py-3 text-sm font-bold text-ink transition-transform hover:-translate-y-0.5"
+                  >
+                    システム開発を無料で相談する
+                  </Link>
+                  <Link
+                    href="/services/system-development"
+                    data-cta="article_end_service"
+                    className="tap inline-flex items-center rounded-full border border-paper/30 px-6 py-3 text-sm font-bold text-paper transition-colors hover:border-paper"
+                  >
+                    システム開発の内容を見る
+                  </Link>
+                </div>
+                <p className="mt-4 text-sm text-paper/60">相談は無料です。費用は要件を伺ってから概算をご提示します。</p>
+              </aside>
+              ) : (
               <aside id="article-end-cta" data-area="読み終えた方へ" data-area-id="article-end-cta" className="mt-14 overflow-hidden rounded-3xl bg-ink px-7 py-8 text-paper md:px-10">
                 <p className="text-xs font-bold tracking-widest text-gold-bright">読み終えた方へ</p>
                 <h2 className="mt-3 text-lg font-black leading-snug md:text-xl">
@@ -373,6 +422,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 </div>
                 <p className="mt-4 text-sm text-paper/60">{sheet.note}</p>
               </aside>
+              )}
             </Reveal>
 
             {(prev || next) && (
@@ -440,7 +490,7 @@ export default async function BlogDetailPage({ params }: Props) {
                   </span>
                 </p>
                 <p className="mt-2 text-[0.8rem] leading-relaxed text-slate">
-                  経理BPO・AI導入支援・Web集客を手がけています。記事の内容について詳しく知りたい方はご相談ください。
+                  {sysdev ? "システム開発・経理BPO・AI導入支援・Web集客" : "経理BPO・AI導入支援・Web集客"}を手がけています。記事の内容について詳しく知りたい方はご相談ください。
                 </p>
                 <a
                   href="https://ai.7senses.co.jp/author/haraguchi/"
@@ -452,6 +502,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 </a>
                 <Link
                   href="/contact"
+                  data-entry-s={sysdev ? "system-development" : undefined}
                   className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-pulse underline-offset-4 hover:underline"
                 >
                   無料相談を申し込む

@@ -147,7 +147,20 @@ const KEIRI_CATEGORIES = new Set(["keiri-bpo", "keiri-jitsumu"]);
 const KEIRI_TOPIC = /経理|記帳|仕訳|帳簿|請求書|支払|経費|決算|BPO|管理部門|バックオフィス/;
 
 export function wantsKeiriCheck(p: Pick<BlogPost, "category" | "title">): boolean {
-  return KEIRI_CATEGORIES.has(p.category) || KEIRI_TOPIC.test(p.title);
+  return !isSysdev(p) && (KEIRI_CATEGORIES.has(p.category) || KEIRI_TOPIC.test(p.title));
+}
+
+// システム開発の記事（2026-12-07 運用者「新しい記事はシステム開発だけ」。管制塔の sites/corporate.json の
+// new_article_category）。相談・案内はシステム開発へ渡し、経理の記事の表示・相談・ダウンロードは変えない
+export const SYSDEV_CATEGORY = "system-dev";
+
+export function isSysdev(p: Pick<BlogPost, "category">): boolean {
+  return p.category === SYSDEV_CATEGORY;
+}
+
+/** パンくず・構造化データに出すブログの名前（記事の分野に合わせる。経理の記事は今までどおり） */
+export function blogNameOf(p: Pick<BlogPost, "category">): string {
+  return isSysdev(p) ? "システム開発ブログ" : "経理BPOブログ";
 }
 
 export function withToc(html: string): { html: string; headings: Heading[] } {

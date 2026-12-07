@@ -23,9 +23,10 @@ import { readingLinks } from "@/lib/reading";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "経理BPOブログ｜外注の判断に使う実務メディア",
+  // 2026-12-07 からシステム開発の記事も載せる（運用者「新しい記事はシステム開発だけ」）。経理BPOの記事はそのまま残す
+  title: "経理BPO・システム開発ブログ｜外注と開発の判断に使う実務メディア",
   description:
-    "記帳・請求・支払・給与計算といった経理業務の外部化と自動化を、中小企業の実務目線で解説するメディアです。インボイスや電子帳簿保存法への対応、月次決算の早期化まで扱います。外注の費用相場や依頼先の選び方も載せています。",
+    "記帳・請求・給与計算といった経理業務の外注と、業務システム・Webアプリの開発を、中小企業の実務目線で解説するメディアです。経理代行の費用相場や依頼先の選び方、システム開発の費用の目安・見積もりの見方・開発会社の選び方を載せています。",
   path: "/blog",
 });
 
@@ -49,14 +50,14 @@ export default function BlogPage() {
         data={[
           breadcrumbSchema([
             { name: "トップ", path: "/" },
-            { name: "経理BPOブログ", path: "/blog" },
+            { name: "経理BPO・システム開発ブログ", path: "/blog" },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Blog",
-            name: "経理BPOブログ",
+            name: "経理BPO・システム開発ブログ",
             description:
-              "経理業務の外部化と自動化を、中小企業の実務目線で解説するメディア",
+              "経理業務の外注と、業務システムの開発を、中小企業の実務目線で解説するメディア",
             url: `${site.url}/blog`,
             publisher: { "@id": `${site.url}/#organization` },
             blogPost: posts.slice(0, 10).map((p) => ({
@@ -90,15 +91,15 @@ export default function BlogPage() {
         <div className="relative mx-auto max-w-7xl px-5 pb-14 pt-14 md:pb-20 md:pt-20">
           <Reveal>
             <span aria-hidden className="mb-6 block h-1.5 w-20 rounded-full bg-gradient-to-r from-pulse to-aqua" />
-            <p className="eyebrow">経理BPOブログ</p>
+            <p className="eyebrow">経理BPO・システム開発ブログ</p>
             <h1 className="mt-5 max-w-3xl text-3xl font-black leading-[1.3] md:text-5xl">
-              経理は、止められない。
+              業務は、止められない。
               <br />
               でも、抱え込む必要はない。
             </h1>
             <p className="mt-8 max-w-2xl text-[15px] leading-[1.9] text-slate md:text-base">
-              記帳・請求・支払・給与計算。人が採れないのに、締切だけは毎月来ます。
-              <mark className="marker">外に出す範囲と、社内に残す線引き</mark>
+              記帳・請求・給与計算の外注と、手作業を仕組みに置き換えるシステム開発。
+              <mark className="marker">外に出す範囲・作る範囲と、社内に残す線引き</mark>
               を、中小企業の実務目線でまとめているメディアです。
             </p>
           </Reveal>
@@ -120,6 +121,12 @@ export default function BlogPage() {
                 className="rounded-full border border-line-strong px-8 py-4 text-center text-sm font-bold text-ink transition-colors hover:border-pulse hover:text-pulse"
               >
                 経理BPOのサービスを見る
+              </Link>
+              <Link
+                href="/services/system-development"
+                className="rounded-full border border-line-strong px-8 py-4 text-center text-sm font-bold text-ink transition-colors hover:border-pulse hover:text-pulse"
+              >
+                システム開発のサービスを見る
               </Link>
               <Link
                 href="#latest"
@@ -334,7 +341,7 @@ export default function BlogPage() {
                 このメディアについて
               </h2>
               <p className="mt-6 text-[15px] leading-[1.9] text-white/70">
-                経理BPOブログは、{site.name}が運営しています。
+                経理BPO・システム開発ブログは、{site.name}が運営しています。
                 自社でバックオフィスの仕組み化を実践し、その過程で分かったことを書いています。
                 机上の整理ではなく、実際に動かして残った手順だけを扱います。
               </p>
@@ -427,6 +434,14 @@ export default function BlogPage() {
             >
               無料相談を申し込む (現状分析レポート付き)
             </Link>
+            {/* システム開発の相談は、相談フォームでシステム開発を選んで開く */}
+            <p className="mt-6 text-sm text-slate">
+              業務システム・Webアプリの開発のご相談は
+              <Link href="/contact" data-entry-s="system-development" className="tap ml-1 font-bold text-pulse underline-offset-4 hover:underline">
+                システム開発の無料相談
+              </Link>
+              へ。
+            </p>
           </Reveal>
         </div>
       </section>
