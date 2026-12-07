@@ -44,6 +44,8 @@ const RELATED_SITES: { href: string; label: string; note: string }[] = [
 
 const MAIN_LINKS: { href: string; label: string }[] = [
   { href: "/", label: "トップ" },
+  // システム開発が主役（運用者の決定 2026-12-07）。事業内容の一覧を開かなくても入れるようにする
+  { href: "/services/system-development", label: "システム開発" },
   { href: "/services", label: "事業内容" },
   { href: "/company", label: "会社概要" },
   { href: "/blog", label: "経理BPOブログ" },
@@ -117,6 +119,11 @@ export default function Header() {
                 open ? "pointer-events-none opacity-0" : "opacity-100"
               }`}
             >
+              {/* システム開発が主役（運用者の決定 2026-12-07）。横幅 1400px 未満では項目が折り返し、ロゴも縮んだので出さない
+                  （その幅でも「事業内容」の一覧と全体のメニューの先頭にある） */}
+              <Link href="/services/system-development" className="hidden text-sm font-medium text-ink transition-colors hover:text-pulse min-[1400px]:block">
+                システム開発
+              </Link>
               <div className="group relative">
                 <Link
                   href="/services"
@@ -298,10 +305,12 @@ export default function Header() {
           MENU
         </p>
 
+        {/* 縦の中央寄せは safe にする。ただの center では、項目が画面より高いとき上側がはみ出して巻き戻せず、
+            スマホでは 01〜06 の項目と事業の上2つに届かなかった（2026-12-07 に計測）。収まるときの見た目は前と同じ */}
         <nav
           aria-label="メインナビゲーション"
           data-cta-pos="menu"
-          className="relative flex h-full flex-col justify-center overflow-y-auto px-6 pt-20 md:px-16"
+          className="relative flex h-full flex-col justify-center-safe overflow-y-auto px-6 pt-20 md:px-16"
         >
           <div className="grid gap-10 md:grid-cols-[1.3fr_1fr] md:gap-16">
             {/* 左: メインリンク */}

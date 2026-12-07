@@ -204,9 +204,12 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 export function CtaBand({
   title = "まずは、無料相談から。",
   body = "「何から始めればいいか分からない」段階のご相談こそ歓迎です。現状を伺い、貴社に合う打ち手を持ち帰りいただけます。",
+  entryS,
 }: {
   title?: string;
   body?: string;
+  /** 相談フォームで選んで開くご相談内容（src/lib/entry.ts の data-entry-s） */
+  entryS?: string;
 }) {
   return (
     <section data-cta-pos="cta-band" data-area="相談の案内" data-area-id="cta" className="relative overflow-hidden bg-ink">
@@ -227,6 +230,7 @@ export function CtaBand({
           <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
               href="/contact"
+              data-entry-s={entryS}
                   className="w-full rounded-full bg-gold-bright px-9 py-4 text-sm font-bold text-ink shadow-lift transition-transform hover:-translate-y-0.5 sm:w-auto"
             >
               無料相談を予約する

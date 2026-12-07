@@ -27,7 +27,12 @@ import { cases } from "@/lib/cases";
 import { faqSchema } from "@/lib/schema";
 import { site } from "@/lib/site";
 
+// トップはシステム開発を主役にする（運用者の決定 2026-12-07）。社名の検索で来る人が大半なので、社名は先頭のまま。
+// og・twitter の題と説明は、この title・description から作られる
 export const metadata: Metadata = {
+  title: { absolute: "セブンセンシズ株式会社｜大阪のシステム開発・業務システム" },
+  description:
+    "大阪のシステム開発の会社です。受発注・顧客管理・在庫などの業務システムから、AIを組み込んだWebアプリまで、要件定義から稼働後の改修まで同じチームが担当します。経理BPO・記帳代行、AI検索（AIO）・MEOの集客、補助金の活用、HP/LP制作もご相談いただけます。",
   alternates: { canonical: "/" },
   // og:url が無く、共有・監査でトップのURLが分からなかった（Ahrefs 2026-09-29: OGP不完全）。
   // openGraph は浅くマージされるので、layout.tsx の値を持ち越したうえで url だけ足す
@@ -40,7 +45,17 @@ export const metadata: Metadata = {
   },
 };
 
+// 画面の質問と FAQPage は、この配列から1対1で作る。
+// システム開発の詳しい質問（改修・市販ツール・補助金・費用と期間など）は事業ページに置き、ここでは入口の2問だけを短く答える
 const TOP_FAQ = [
+  {
+    q: "システム開発は、どのくらいの規模から頼めますか?",
+    a: "集計の手作業を自動にする程度の小さな開発から、受発注・顧客管理・在庫などの業務システムまで承ります。1つの業務だけを先に作り、使いながら広げる進め方もできます。",
+  },
+  {
+    q: "作ったシステムの改修や機能追加も、続けて頼めますか?",
+    a: "はい。開発した同じチームが、稼働後の監視・改修・機能追加まで担当します。どこまでを保守の範囲にするかは、契約の前にお示しします。",
+  },
   {
     q: "大阪以外の企業でも依頼できますか?",
     a: "可能です。打ち合わせはオンラインで完結できるため、全国の企業・店舗をご支援しています。",
@@ -59,8 +74,16 @@ const TOP_FAQ = [
   },
   {
     q: "費用はどのくらいかかりますか?",
-    a: "サービスと規模により異なります。AI導入補助金など、負担を抑える制度の活用もあわせてご提案します。",
+    a: "サービスと規模により異なります。システム開発は、要件を伺ってから概算の費用と期間をご提示します。既製のソフトの導入などでは、AI導入補助金など負担を抑える制度の活用もあわせてご提案します。",
   },
+];
+
+// システム開発の要点。事業ページの特長（services.ts の points）を、同じ文を写さずに短くまとめたもの
+const SYSDEV_POINTS = [
+  { title: "小さく作って、先に動かす", body: "最小の構成で先に使い始め、現場の声を聞きながら機能を足します。" },
+  { title: "入力し続けられる画面", body: "誰がどの場面で入力するかから考え、項目と手順を減らします。" },
+  { title: "入力は一度で済むように", body: "今お使いのツールとつなぎ、同じ情報の二度打ちと数字のずれをなくします。" },
+  { title: "稼働後の改修も、同じチームで", body: "仕様を知っている担当が、監視・改修・機能追加まで続けて引き受けます。" },
 ];
 
 const COMPARE_ROWS: { label: string; seo: string; meo: string; aio: string }[] = [
@@ -101,36 +124,49 @@ export default function Home() {
             スマホでは最初の画面がそれだけで埋まっていた。事業の入口とお知らせは、すぐ下の区画にある */}
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-16 pt-24 md:pb-24 md:pt-28">
           <div className="w-full min-w-0 max-w-3xl">
-            {/* 集客も社内業務も補助金も、全部「人を増やさずに回す」ための手段なので、そこを見出しに出す。
-                スマホは「集客も経理も回す。」が最長で折り返せない。320px でも1行に収まる値を画面幅から逆算している */}
-            <h1 className="text-[8vw] font-black leading-[1.24] tracking-tight [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] sm:text-5xl md:text-[2.9rem] lg:text-[3.9rem] xl:text-[4.3rem]">
-              <SplitText text="人を増やさずに、" />
+            {/* システム開発が主役（運用者の決定 2026-12-07。見出しは運用者が選んだ B 案）。
+                文節ごとに分けて渡し、語の途中で折り返さないようにする（SplitText は語ごとに1つの塊にする）。
+                前の見出し（9字・8字）より長い（20字・15字）ので、sm 以上は運用者の指定どおり2行に収まる大きさにする
+                （1行目 20字 × 0.975em が枠の幅 768px に入る値）。以前の大きさのままだとパソコンで4行になり、
+                最初の画面から業種の帯が外れ、右下の札も下が切れた。スマホは以前と同じ 8vw（文節で4行・最初の画面に収まる） */}
+            <h1 className="text-[8vw] font-black leading-[1.24] tracking-tight [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] sm:text-[1.85rem] md:text-[2.25rem] lg:text-[2.4rem]">
+              <SplitText text="自社の製品を" />
+              <SplitText text="作って" startIndex={6} />
+              <SplitText text="動かしている" startIndex={9} />
+              <SplitText text="チームが、" startIndex={15} />
               <br />
-              <SplitText text="集客も経理も回す。" className="text-aqua" startIndex={8} />
+              <SplitText text="御社の" className="text-aqua" startIndex={20} />
+              <SplitText text="業務システムを" className="text-aqua" startIndex={23} />
+              <SplitText text="作ります。" className="text-aqua" startIndex={30} />
             </h1>
             {/* トップに来る人の大半は社名の検索（GSC・2026年10月・日本: トップの表示1,089回のうち「セブンセンシズ」を含む語が1,083回）で、
-                用件は人によって違う。一方で検索から来る人の用件は経理（ページ別の表示5,714回のうち記事が3,982回・約7割）。最初の一文で経理BPOを先に名指しし、
-                2つ目のボタンは押されていなかったセルフチェック（10月・日本の押下0回。トップを入口にした訪問は114）から経理BPOの案内に替え、他の用件は1行で分ける */}
+                用件は人によって違う。主のボタンはシステム開発の相談（種類を選んだ状態でフォームを開く）、
+                経理BPOほかの用件は下の1行で分ける。詳しい説明はシステム開発のページに置き、ここは要約だけにする */}
             <p className="mt-6 max-w-lg text-[15px] leading-[1.9] text-white/85 md:mt-7 md:text-base">
-              経理・記帳の代行（経理BPO）、AI検索・MEOでの集客、補助金の活用までを、ひとつのチームで引き受ける大阪の会社です。
+              受発注・顧客管理・在庫などの業務システムから、AIを組み込んだWebアプリまで。要件定義から稼働後の改修まで、同じチームが担当する大阪の会社です。
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center md:mt-10">
               <Link
                 href="/contact"
+                data-entry-s="system-development"
                 className="rounded-full bg-gold-bright px-10 py-4 text-center text-sm font-bold text-ink shadow-lift transition-transform hover:-translate-y-0.5"
               >
-                無料相談を予約する
+                システム開発を無料で相談する
               </Link>
               <Link
-                href="/services/keiri-bpo"
-                data-cta="top_hero_keiri-bpo"
+                href="/services/system-development"
+                data-cta="top_hero_system-development"
                 className="inline-flex items-center justify-center rounded-full border border-white/40 px-8 py-3.5 text-sm font-bold text-white backdrop-blur-sm transition-colors hover:border-aqua hover:text-aqua"
               >
-                経理・記帳を任せたい方へ
+                システム開発の詳細を見る
               </Link>
             </div>
             <p className="mt-5 text-[13px] leading-7 text-white/75">
               ほかのご用件:
+              <Link href="/services/keiri-bpo" data-cta="top_hero_keiri-bpo" className="mx-1.5 inline-block font-bold text-white underline decoration-white/40 underline-offset-4 hover:text-aqua">
+                経理・記帳の代行
+              </Link>
+              ／
               <Link href="/services/aio" data-cta="top_hero_aio" className="mx-1.5 inline-block font-bold text-white underline decoration-white/40 underline-offset-4 hover:text-aqua">
                 集客（AI検索・MEO）
               </Link>
@@ -144,9 +180,11 @@ export default function Home() {
               </Link>
             </p>
             <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-5">
+              {/* 1つ目は見出しの「自社の製品」の中身。ヘッダーの「自社プロダクト」の3つ（ラクシフトAI・AIO（SEO）対策エージェント・経理システム（セルフ版））。
+                  以前の「補助上限350万円」は、下の補助金の帯にある */}
               {[
+                { n: 3, unit: "製品", label: ["自社", "プロダクト"] },
                 { n: 3200, unit: "件", label: ["AIO・SEO・MEOの", "累計支援"] },
-                { n: 350, unit: "万円", label: ["補助上限", "（インボイス枠）"] },
                 { n: services.length, unit: "事業", label: ["一気通貫で", "支援"] },
               ].map((s) => (
                 <div key={s.unit} className="flex flex-col">
@@ -179,6 +217,59 @@ export default function Home() {
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* システム開発の要約（運用者の決定 2026-12-07: システム開発を主役に）。部品は既存のもの（区画の型は下の AI検索対策、
+          札は事業ページの特長と同じ）。詳しい説明・お悩み・取り組み例・質問は事業ページに置き、ここは要点と入口だけにする */}
+      <section id="system-development" data-area="システム開発" data-area-id="sysdev" className="relative scroll-mt-24 overflow-hidden border-b border-line bg-mist py-24 md:py-32" aria-labelledby="sysdev-heading">
+        <div className="relative mx-auto max-w-7xl px-5">
+          <div className="grid items-center gap-10 md:grid-cols-[1.25fr_1fr]">
+            <SectionHead
+              id="sysdev-heading"
+              title="Excelと紙の業務を、システムにする"
+              lead="ツールをまたぐ二度打ちや、担当者しか触れない集計表。==市販のツールで足りるなら作らない==ことも含めて、無料相談で一緒に見極めます。"
+            />
+            <Reveal delay={0.1}>
+              <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
+                <Image src="/images/svc/system-development-3.webp" alt="打ち合わせの机で、業務のつながりを紙に図で描き出す手元" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              </figure>
+            </Reveal>
+          </div>
+          <ol className="mt-12 grid gap-5 md:grid-cols-2">
+            {SYSDEV_POINTS.map((p, i) => (
+              <li key={p.title} className="h-full">
+                <Reveal delay={i * 0.08} className="h-full">
+                  <div className="h-full rounded-2xl border border-line bg-white p-7 shadow-card">
+                    <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-pulse/10">
+                      <span className="h-3 w-3 rounded-full bg-gradient-to-br from-pulse to-aqua" />
+                    </span>
+                    <h3 className="mt-5 text-lg font-bold leading-relaxed">{p.title}</h3>
+                    <p className="mt-3 text-[15px] leading-[1.9] text-slate">{p.body}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            <Reveal delay={0.12}>
+              <Link
+                href="/contact"
+                data-entry-s="system-development"
+                  className="rounded-full bg-pulse px-8 py-3.5 text-sm font-bold text-white shadow-card transition-transform hover:-translate-y-0.5"
+              >
+                システム開発を無料で相談する
+              </Link>
+            </Reveal>
+            <Reveal delay={0.18}>
+              <Link
+                href="/services/system-development#examples"
+                  className="rounded-full border border-ink/20 px-8 py-3.5 text-sm font-bold text-ink transition-colors hover:border-pulse hover:text-pulse"
+              >
+                取り組み例を見る
+              </Link>
+            </Reveal>
           </div>
         </div>
       </section>

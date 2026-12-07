@@ -187,13 +187,14 @@ export default async function ServicePage({ params }: Props) {
                   </div>
                 ) : (
                 <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-                  {/* 経理BPOのページに来る人の用件は「経理を外に出せるか」。ボタンもその言葉にし、相談の種類を選んだ状態でフォームを開く */}
+                  {/* 経理BPOのページに来る人の用件は「経理を外に出せるか」。ボタンもその言葉にし、相談の種類を選んだ状態でフォームを開く。
+                      システム開発も同じく、相談の種類を選んだ状態で開く */}
                   <Link
                     href="/contact"
-                    data-entry-s={service.slug === "keiri-bpo" ? "keiri-bpo" : undefined}
+                    data-entry-s={service.slug === "keiri-bpo" || service.slug === "system-development" ? service.slug : undefined}
                   className="rounded-full bg-pulse px-8 py-4 text-center text-sm font-bold text-white shadow-glow transition-transform hover:-translate-y-0.5"
                   >
-                    {service.slug === "keiri-bpo" ? "経理の外注を無料で相談する" : "このサービスを相談する"}
+                    {service.slug === "keiri-bpo" ? "経理の外注を無料で相談する" : service.slug === "system-development" ? "システム開発を無料で相談する" : "このサービスを相談する"}
                   </Link>
                   {service.slug === "keiri-bpo" && (
                     <a
@@ -713,6 +714,7 @@ export default async function ServicePage({ params }: Props) {
       <CtaBand
         title={`${service.name}、まずは無料相談から。`}
         body="現状を伺った上で、効果の見込みと費用感を率直にお伝えします。オンラインで全国対応しています。"
+        entryS={service.slug === "system-development" ? service.slug : undefined}
       />
     </>
   );
