@@ -39,17 +39,22 @@ export function assetsOf(html, pageUrl) {
   return [...urls];
 }
 
+// 配信の直後は、新しい版のファイルがまだ届いていない拠点があり 404 を返す（2026-12-07、3ファイルが約6秒の読み直しの間 404・
+// 数分後には 200）。読み直しの間を広げて合計約1分待つ。それでも無いファイルは本当に無いものとして失敗にする
+const WAITS_MS = [3000, 6000, 12000, 18000, 24000];
+
 async function get(url, accept) {
-  for (let i = 0; i < 3; i++) {
+  for (let i = 0; i <= WAITS_MS.length; i++) {
+    const last = i === WAITS_MS.length;
     try {
       const res = await fetch(url, { headers: { ...UA, Accept: accept } });
       await res.arrayBuffer();
       if (res.ok) return { ok: true, cache: res.headers.get("cf-cache-status") || "-" };
-      if (i === 2) return { ok: false, why: String(res.status) };
+      if (last) return { ok: false, why: String(res.status) };
     } catch (e) {
-      if (i === 2) return { ok: false, why: e.message };
+      if (last) return { ok: false, why: e.message };
     }
-    await new Promise((r) => setTimeout(r, 3000));
+    await new Promise((r) => setTimeout(r, WAITS_MS[i]));
   }
 }
 
