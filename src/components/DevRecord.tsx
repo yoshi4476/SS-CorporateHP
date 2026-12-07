@@ -16,9 +16,14 @@ const PRODUCTS = [
   { href: "/services/keiri-bpo", name: "経理システム（セルフ版）", kind: "記帳から年末調整までの業務システム", body: "当社の経理BPOの担当者が毎日使っているシステムです（開発：YW／CONFLUX PARTNERS）。" },
 ];
 
+// スマホは横に送る1列（次の札の端を見せて、続きがあると分かるようにする）。縦に6枚並べると約2,100pxあった。
+// 1枚ずつ出てくる動きは、横に隠れた札では止まって見えなくなるので、列全体に1つだけ付ける
+const ROW = "-mx-5 flex snap-x snap-mandatory scroll-px-5 gap-4 overflow-x-auto px-5 pb-3 [scrollbar-width:thin] md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0";
+const CELL = "w-[82%] shrink-0 snap-start md:w-auto";
+
 export default function DevRecord() {
   return (
-    <section id="dev-record" data-area="開発の実績" data-area-id="dev-record" className="scroll-mt-24 border-b border-line bg-paper py-20 md:py-24" aria-labelledby="dev-record-heading">
+    <section id="dev-record" data-area="開発の実績" data-area-id="dev-record" className="scroll-mt-24 border-b border-line bg-paper py-14 md:py-24" aria-labelledby="dev-record-heading">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal>
           <p className="eyebrow">開発の実績</p>
@@ -27,10 +32,10 @@ export default function DevRecord() {
           </h2>
         </Reveal>
 
-        <ul className="mt-10 grid gap-5 md:grid-cols-3">
-          {PRODUCTS.map((p, i) => (
-            <li key={p.href}>
-              <Reveal delay={i * 0.06} className="h-full">
+        <Reveal className="mt-8 md:mt-10">
+        <ul className={ROW} tabIndex={0} aria-label="自社プロダクト（横に送れます）">
+          {PRODUCTS.map((p) => (
+            <li key={p.href} className={CELL}>
                 <Link href={p.href} className="group flex h-full flex-col rounded-2xl border border-line bg-raise p-6 shadow-card transition-colors hover:border-pulse/40 md:p-7">
                   <span className="text-xs font-bold text-gold-deep">自社プロダクト・{p.kind}</span>
                   <span className="mt-2 text-lg font-black leading-snug text-ink">{p.name}</span>
@@ -42,18 +47,18 @@ export default function DevRecord() {
                     </svg>
                   </span>
                 </Link>
-              </Reveal>
             </li>
           ))}
         </ul>
+        </Reveal>
 
         <Reveal delay={0.1}>
-          <h3 className="mt-14 text-lg font-black md:text-xl">業務システムの取り組み例</h3>
+          <h3 className="mt-10 text-lg font-black md:mt-14 md:text-xl">業務システムの取り組み例</h3>
         </Reveal>
-        <ol className="mt-5 grid gap-5 md:grid-cols-3">
-          {sysdev.examples!.map((e, i) => (
-            <li key={e.situation}>
-              <Reveal delay={i * 0.06} className="h-full">
+        <Reveal className="mt-5">
+        <ol className={ROW} tabIndex={0} aria-label="業務システムの取り組み例（横に送れます）">
+          {sysdev.examples!.map((e) => (
+            <li key={e.situation} className={CELL}>
                 <div className="flex h-full flex-col rounded-2xl bg-mist p-6 md:p-7">
                   <p className="text-xs font-bold text-faint">以前</p>
                   <p className="mt-1 text-[14px] leading-7 text-ink">{e.situation}</p>
@@ -62,10 +67,10 @@ export default function DevRecord() {
                   <p className="mt-4 text-xs font-bold text-pulse">変わったこと</p>
                   <p className="mt-1 text-[14px] font-bold leading-7 text-ink">{e.result}</p>
                 </div>
-              </Reveal>
             </li>
           ))}
         </ol>
+        </Reveal>
         <p className="mt-4 text-xs leading-6 text-faint">
           ※ 守秘義務のため、お客様が特定される情報は伏せています。近い業種の事例は、無料相談でご案内します。
         </p>
