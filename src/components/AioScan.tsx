@@ -23,9 +23,12 @@ export default function AioScan({ src, dark = false }: { src: string; dark?: boo
               dark ? "border-white/25 bg-white text-ink" : "border-line-strong bg-white text-ink"
             }`}
           />
+          {/* 暗い地（トップ）では主ボタンの橙と並ぶため副（白の枠）にする。明るい地（AIO のページ）は今のまま */}
           <button
             type="submit"
-            className="shrink-0 rounded-full bg-pulse px-7 py-4 text-sm font-bold text-white shadow-glow transition-transform hover:-translate-y-0.5"
+            className={`shrink-0 rounded-full px-7 py-4 text-sm font-bold transition-colors ${
+              dark ? "border border-white/60 text-white hover:border-aqua hover:text-aqua" : "bg-pulse text-white shadow-glow transition-transform hover:-translate-y-0.5"
+            }`}
           >
             30秒で無料診断する
           </button>

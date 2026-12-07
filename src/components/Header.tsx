@@ -81,7 +81,9 @@ export default function Header() {
 
   return (
     <>
+      {/* data-dark: 暗い地の上にいる間は、キーボードの印を青緑にする（globals.css） */}
       <header
+        data-dark={onDark || open ? "" : undefined}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${onDark ? "header-on-dark " : ""}${
           open
             ? "bg-transparent"
@@ -284,6 +286,7 @@ export default function Header() {
       {/* フルスクリーンオーバーレイ */}
       <div
         aria-hidden={!open}
+        data-dark=""
         className={`fixed inset-0 z-40 transition-all duration-500 ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
@@ -373,13 +376,13 @@ export default function Header() {
                 <p className="eyebrow !text-aqua">無料セルフチェック</p>
                 <Link
                   href={KEIRI_CHECK.href}
-                  className="tap mt-3 font-bold text-gold-bright transition-colors hover:text-white"
+                  className="tap mt-3 font-bold text-aqua transition-colors hover:text-white"
                 >
                   {KEIRI_CHECK.name}（{KEIRI_CHECK.spec}）
                 </Link>
                 <Link
                   href={SITE_HEALTH.href}
-                  className="tap mt-2 block font-bold text-gold-bright transition-colors hover:text-white"
+                  className="tap mt-2 block font-bold text-aqua transition-colors hover:text-white"
                 >
                   {SITE_HEALTH.name}（{SITE_HEALTH.spec}）
                 </Link>

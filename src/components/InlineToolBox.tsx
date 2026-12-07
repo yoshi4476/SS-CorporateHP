@@ -52,10 +52,10 @@ export default function InlineToolBox({ from, place = "article", tone = "light" 
       data-area={place === "article" ? "セルフチェック（本文の途中）" : undefined}
       data-area-id={place === "article" ? "inline_tool" : undefined}
       className={`rounded-3xl border border-l-4 px-6 py-6 md:px-8 md:py-7 ${
-        dark ? "border-white/15 border-l-gold-bright bg-white/[0.06]" : "my-10 border-line border-l-gold bg-raise shadow-card"
+        dark ? "border-white/15 border-l-aqua bg-white/[0.06]" : "my-10 border-line border-l-gold bg-raise shadow-card"
       }`}
     >
-      <p className={`text-[13px] font-bold tracking-wide ${dark ? "text-gold-bright" : "text-gold-deep"}`}>
+      <p className={`text-[13px] font-bold tracking-wide ${dark ? "text-aqua" : "text-gold-deep"}`}>
         経理のセルフチェック（全5問・無料・登録不要）
       </p>
       <p className={`mt-2 text-[17px] font-black leading-relaxed md:text-lg ${dark ? "text-white" : "text-ink"}`}>

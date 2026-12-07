@@ -9,7 +9,10 @@
 import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
-const DURATION = 1500; // カウント時間 (ms)
+// 幕は全体で0.8秒まで（数え300ms＋ワイプ0.4秒。描き始めの1〜2コマを足して実測0.75秒前後）。
+// 以前は2.7秒で、本編を待たせていた（運用者の決定 2026-12-07）
+const DURATION = 300; // カウント時間 (ms)
+const HOLD = 0;
 
 export default function IntroLoader() {
   const [state, setState] = useState<"hidden" | "count" | "done">("hidden");
@@ -55,7 +58,7 @@ export default function IntroLoader() {
         timer = window.setTimeout(() => {
           setState("done");
           document.documentElement.style.overflow = "";
-        }, 400);
+        }, HOLD);
       }
     };
     raf = requestAnimationFrame(tick);

@@ -42,33 +42,33 @@ export default function SelfCheckBand() {
             </ul>
             <figure className="relative mt-10 hidden aspect-[4/3] overflow-hidden rounded-3xl ring-1 ring-white/10 lg:block">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/selfcheck.webp" alt="夜のオフィスで、サイトの採点結果を確かめる経営者" loading="lazy" className="h-full w-full object-cover" />
+              <img src="/images/selfcheck.webp" alt="明るいオフィスで、ノートパソコンに映したグラフの画面を確かめる女性" loading="lazy" className="h-full w-full object-cover" />
             </figure>
           </Reveal>
 
           <div className="grid gap-4">
             <Reveal delay={0.04}>
-              <p className="mb-3 text-[13px] font-bold tracking-wide text-gold-bright">経理</p>
+              <p className="mb-3 text-[13px] font-bold tracking-wide text-aqua">経理</p>
               <InlineToolBox from="/" place="top" tone="dark" />
             </Reveal>
 
             <Reveal delay={0.06}>
-              <p className="mb-3 mt-6 text-[13px] font-bold tracking-wide text-gold-bright">Webサイト</p>
+              <p className="mb-3 mt-6 text-[13px] font-bold tracking-wide text-aqua">Webサイト</p>
               <Link
                 href={SITE_HEALTH.href}
                 data-cta="top_selfcheck_site-health"
-                className="group flex items-start gap-5 rounded-2xl border border-gold-bright/45 bg-white/[0.06] p-6 transition-colors hover:border-gold-bright hover:bg-white/[0.1] md:p-7"
+                className="group flex items-start gap-5 rounded-2xl border border-aqua/35 bg-white/[0.06] p-6 transition-colors hover:border-aqua hover:bg-white/[0.1] md:p-7"
               >
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span className="text-lg font-bold text-white group-hover:text-gold-bright">{SITE_HEALTH.name}</span>
+                    <span className="text-lg font-bold text-white group-hover:text-aqua">{SITE_HEALTH.name}</span>
                     <span className="rounded-full border border-white/30 px-2.5 py-0.5 text-xs font-medium text-white/70">{SITE_HEALTH.spec}</span>
                   </span>
                   <span className="mt-2 block text-sm leading-7 text-white/70">{SITE_HEALTH.body}</span>
                 </span>
                 <span
                   aria-hidden
-                  className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-gold-bright/45 text-white transition-all group-hover:border-gold-bright group-hover:bg-gold-bright group-hover:text-ink"
+                  className="mt-1 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-aqua/45 text-white transition-all group-hover:border-aqua group-hover:bg-aqua group-hover:text-ink"
                 >
                   <svg width="14" height="14" viewBox="0 0 14 14" className="transition-transform group-hover:translate-x-0.5">
                     <path d="M2 7h9M8 3.5L11.5 7 8 10.5" fill="none" stroke="currentColor" strokeWidth="1.8" />

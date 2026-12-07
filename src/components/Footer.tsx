@@ -89,12 +89,12 @@ export default function Footer() {
             <p className="eyebrow mb-4 !text-aqua">無料セルフチェック</p>
             <ul className="grid gap-0 text-sm text-white/75 md:gap-2.5">
               <li>
-                <Link href="/tools/keiri-check" className="tap font-bold text-gold-bright transition-colors hover:text-white">
+                <Link href="/tools/keiri-check" className="tap font-bold text-aqua transition-colors hover:text-white">
                   経理、外に出すべき？5問のセルフチェック
                 </Link>
               </li>
               <li>
-                <Link href={SITE_HEALTH.href} className="tap font-bold text-gold-bright transition-colors hover:text-white">
+                <Link href={SITE_HEALTH.href} className="tap font-bold text-aqua transition-colors hover:text-white">
                   {SITE_HEALTH.name}
                 </Link>
               </li>

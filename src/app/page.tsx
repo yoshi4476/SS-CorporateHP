@@ -122,21 +122,28 @@ export default function Home() {
 
         {/* 最初の画面は見出し・ボタン・数字だけにする。以前は英字のラベル・3つの事業カード・お知らせまで並び、
             スマホでは最初の画面がそれだけで埋まっていた。事業の入口とお知らせは、すぐ下の区画にある */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-16 pt-24 md:pb-24 md:pt-28">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-10 pt-24 md:pb-24 md:pt-28">
           <div className="w-full min-w-0 max-w-3xl">
+            {/* スマホの下の余白は pb-10。見出しが4行になり、pb-16 のままでは業種の帯が最初の画面から19px 外れた（390×844） */}
             {/* システム開発が主役（運用者の決定 2026-12-07。見出しは運用者が選んだ B 案）。
                 文節ごとに分けて渡し、語の途中で折り返さないようにする（SplitText は語ごとに1つの塊にする）。
-                前の見出し（9字・8字）より長い（20字・15字）ので、sm 以上は運用者の指定どおり2行に収まる大きさにする
-                （1行目 20字 × 0.975em が枠の幅 768px に入る値）。以前の大きさのままだとパソコンで4行になり、
-                最初の画面から業種の帯が外れ、右下の札も下が切れた。スマホは以前と同じ 8vw（文節で4行・最初の画面に収まる） */}
-            <h1 className="text-[8vw] font-black leading-[1.24] tracking-tight [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] sm:text-[1.85rem] md:text-[2.25rem] lg:text-[2.4rem]">
+                sm・md は2行（1行目 20字が枠の幅 768px に入る大きさ）。lg 以上は 38px では弱いため（運用者 2026-12-07）、
+                文節で3行（9字・11字・15字）に組み、一番長い3行目が枠に入る一番大きい値にする。業種の帯は最初の画面に残る。
+                スマホは以前と同じ 8vw（文節で4行・最初の画面に収まる） */}
+            <h1 className="text-[8vw] font-black leading-[1.24] tracking-tight [word-break:auto-phrase] [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] sm:text-[1.85rem] md:text-[2.25rem] lg:text-[3.25rem] lg:leading-[1.2]">
               <SplitText text="自社の製品を" />
+              <wbr />
               <SplitText text="作って" startIndex={6} />
+              <br className="hidden lg:inline" />
+              <wbr />
               <SplitText text="動かしている" startIndex={9} />
+              <wbr />
               <SplitText text="チームが、" startIndex={15} />
               <br />
               <SplitText text="御社の" className="text-aqua" startIndex={20} />
+              <wbr />
               <SplitText text="業務システムを" className="text-aqua" startIndex={23} />
+              <wbr />
               <SplitText text="作ります。" className="text-aqua" startIndex={30} />
             </h1>
             {/* トップに来る人の大半は社名の検索（GSC・2026年10月・日本: トップの表示1,089回のうち「セブンセンシズ」を含む語が1,083回）で、
@@ -257,7 +264,7 @@ export default function Home() {
               <Link
                 href="/contact"
                 data-entry-s="system-development"
-                  className="rounded-full bg-pulse px-8 py-3.5 text-sm font-bold text-white shadow-card transition-transform hover:-translate-y-0.5"
+                  className="rounded-full bg-gold-bright px-8 py-3.5 text-sm font-bold text-ink shadow-card transition-transform hover:-translate-y-0.5"
               >
                 システム開発を無料で相談する
               </Link>
@@ -464,7 +471,7 @@ export default function Home() {
             <Reveal delay={0.12}>
               <Link
                 href="/services/aio"
-                  className="rounded-full bg-pulse px-8 py-3.5 text-sm font-bold text-white shadow-card transition-transform hover:-translate-y-0.5"
+                  className="rounded-full border border-pulse bg-white px-8 py-3.5 text-sm font-bold text-pulse transition-colors hover:bg-pulse hover:text-white"
               >
                 AIO運用代行を見る
               </Link>
@@ -679,7 +686,7 @@ export default function Home() {
                 </figure>
                 <Link
                   href="/services/ai-subsidy"
-                  className="rounded-full bg-pulse px-10 py-5 text-center text-base font-bold text-white shadow-card transition-transform hover:-translate-y-0.5"
+                  className="rounded-full border border-pulse bg-white px-10 py-5 text-center text-base font-bold text-pulse transition-colors hover:bg-pulse hover:text-white"
                 >
                   補助金支援の詳細を見る
                 </Link>

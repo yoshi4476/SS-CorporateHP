@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Reveal } from "@/components/motion";
 import { coDeveloper, developer, developerOrg } from "@/lib/developer";
 
-// 開発・事業づくりの相談の入口（2026-10-10 運用者の指示「CONFLUX へのアクセスを良く・目立つように」）。
+// 開発の体制（2026-12-07 運用者の決定: 相談は当社で受け、顧問の会社へのリンクと開発の実績は残す）。
+// 以前は「顧問の YW へ」として相談を CONFLUX のサイトへ送っていた（2026-10-10 の指示）。
 // 関係は、当社の顧問として AIO 事業とシステム開発事業の責任者を務める YW のサイト（プレスキットと同じ書き方）。
 // グループ会社・提携先とは書かない。関係を書いた相互リンクなので、リンクの評価を止める rel は付けない
 const PRODUCTS = [
@@ -27,7 +28,7 @@ const ARROW = (
 export default function DevPartnerBand() {
   const site = developerOrg.url.replace(/\/$/, "");
   return (
-    <section id="partner" data-area="開発の相談" data-area-id="partner" className="scroll-mt-24 bg-paper py-20 md:py-28" aria-labelledby="partner-heading">
+    <section id="partner" data-area="開発の体制" data-area-id="partner" className="scroll-mt-24 bg-paper py-20 md:py-28" aria-labelledby="partner-heading">
       <div className="mx-auto max-w-7xl px-5">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-ink text-white shadow-lift">
@@ -39,22 +40,30 @@ export default function DevPartnerBand() {
             />
             <div className="relative grid gap-10 p-8 md:p-12 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
               <div>
-                <p className="eyebrow !text-aqua">開発・事業づくりの相談</p>
+                <p className="eyebrow !text-aqua">開発の体制</p>
                 <h2 id="partner-heading" className="mt-4 text-3xl font-black leading-snug tracking-tight md:text-[2.6rem] md:leading-[1.3]">
-                  システム開発と事業づくりは、
+                  当社と顧問の開発者が、
                   <br className="hidden sm:block" />
-                  顧問の{developer.name}へ。
+                  同じチームで作ります。
                 </h2>
                 <p className="mt-6 max-w-xl text-[15px] leading-[1.9] text-white/80 md:text-base">
-                  当社の顧問として AIO 事業とシステム開発事業の責任者を務める {developer.name}（{developer.jobTitle}）が手がける{" "}
-                  {developerOrg.name} では、オーダーメイドの業務システムや AI エージェントの開発と、経営・AI・開発をまとめた事業の設計の相談を受け付けています。
+                  当社の製品は、当社の顧問として AIO 事業とシステム開発事業の責任者を務める {developer.name}（{developer.jobTitle}・{developerOrg.name}）が開発しています。
+                  御社のシステム開発も、当社と顧問の開発者が同じチームで担当します。ご相談の窓口は当社です。
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <Link
+                    href="/contact"
+                    data-entry-s="system-development"
+                    data-cta="top_partner_system-development"
+                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold-bright px-6 py-4 text-sm font-bold text-ink shadow-card transition-transform hover:-translate-y-0.5 sm:px-8"
+                  >
+                    システム開発を無料で相談する
+                  </Link>
                   <a
                     href={developerOrg.url}
                     target="_blank"
                     rel="noopener"
-                    className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-gold-bright px-6 py-4 text-sm font-bold text-ink shadow-card transition-transform hover:-translate-y-0.5 sm:px-8"
+                    className="inline-flex items-center justify-center rounded-full border border-white/40 px-7 py-3.5 text-sm font-bold text-white transition-colors hover:border-aqua hover:text-aqua"
                   >
                     {developerOrg.name} を見る ↗
                   </a>

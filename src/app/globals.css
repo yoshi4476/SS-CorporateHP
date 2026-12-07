@@ -94,6 +94,17 @@ body {
   border-radius: 2px;
 }
 
+/* 暗い地では紺の枠が見えない（対比1.8）。暗い地の節と、暗い地の部品の中では青緑にする。
+   暗い地の中に置いた明るい面（メニューの開き・カード）の中は紺に戻す */
+.bg-ink :focus-visible,
+.bg-pulse-deep :focus-visible,
+[data-dark] :focus-visible {
+  outline-color: var(--color-aqua);
+}
+:is(.bg-ink, .bg-pulse-deep, [data-dark]) :is(.bg-white, .bg-raise, .bg-paper, .bg-mist) :focus-visible {
+  outline-color: var(--color-pulse);
+}
+
 h1,
 h2,
 h3,
@@ -223,7 +234,7 @@ h4 {
   color: transparent;
 }
 
-/* ページ遷移ワイプ (PageTransition.tsx) */
+/* ページ遷移ワイプ (PageTransition.tsx)。移るたびに0.9秒待たされていたので0.3秒にする（運用者の決定 2026-12-07） */
 .page-wipe {
   position: fixed;
   inset: 0;
@@ -236,7 +247,7 @@ h4 {
 }
 
 .page-wipe.is-active {
-  animation: wipe-through 0.9s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  animation: wipe-through 0.3s cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 
 .page-wipe .wipe-mark {
@@ -249,7 +260,7 @@ h4 {
 }
 
 .page-wipe.is-active .wipe-mark {
-  animation: wipe-mark 0.9s ease forwards;
+  animation: wipe-mark 0.3s ease forwards;
 }
 
 @keyframes wipe-through {
@@ -291,7 +302,7 @@ h4 {
   display: grid;
   place-items: center;
   background: var(--color-ink);
-  transition: transform 0.8s cubic-bezier(0.76, 0, 0.24, 1);
+  transition: transform 0.4s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 .intro.is-done {
@@ -303,7 +314,7 @@ h4 {
   display: grid;
   justify-items: center;
   gap: 1.4rem;
-  animation: intro-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: intro-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .intro-tag {

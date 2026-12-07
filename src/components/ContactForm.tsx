@@ -47,6 +47,14 @@ function nextSteps(slug: string): Step[] {
       caseStep(slug),
     ];
   }
+  // 以前は下の経理の案内に落ち、システム開発の相談でも経理のチェック表と棚卸しシートが出ていた
+  if (slug === "system-development") {
+    return [
+      caseStep(slug),
+      { kind: "資料", title: "システム開発のご支援の流れ", body: "初回の相談から、設計・開発・運用までの進め方をまとめています。", href: "/services/system-development#flow" },
+      { kind: "事例", title: "当社が自社で作って動かしている製品", body: "シフトの自動作成・AIO（SEO）対策エージェント・経理システム（セルフ版）などです。", href: "/#partner" },
+    ];
+  }
   if (slug === "rakushift") {
     return [
       { kind: "資料", title: "ラクシフトAIのサービス紹介資料（PDF）", body: "打ち合わせの前に、サービスの内容をご確認いただけます。", href: "/docs/rakushift-ai-service.pdf", download: true },
@@ -241,7 +249,7 @@ export default function ContactForm() {
           site: "corporate",
           type: "contact",
           formKey: site.formKey,
-          name: get("name"),
+          name: get("contact_name"),
           company: get("company"),
           email,
           tel: get("tel"),
@@ -308,14 +316,16 @@ export default function ContactForm() {
   const busy = state === "sending";
 
   return (
-    <form ref={formRef} onSubmit={onSubmit} className="grid gap-5">
+    // 欄の name に "name" を使うと form.name がその欄を返し、GA4 のフォームの計測に「[object HTMLInputElement]」が入っていた。
+    // お名前の欄は contact_name にし、受信側へは今までどおり name で送る
+    <form ref={formRef} onSubmit={onSubmit} id="contact-form" name="contact" className="grid gap-5">
       {/* ボット除け (視覚・支援技術ともに非表示) */}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
 
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="grid gap-2 text-xs font-bold text-ink">
           <LabelText text="お名前" required />
-          <input required name="name" autoComplete="name" placeholder="山田 太郎" className={inputCls} disabled={busy} />
+          <input required name="contact_name" autoComplete="name" placeholder="山田 太郎" className={inputCls} disabled={busy} />
         </label>
         <label className="grid gap-2 text-xs font-bold text-ink">
           <LabelText text="会社名・店舗名（任意）" />

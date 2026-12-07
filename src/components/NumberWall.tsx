@@ -5,10 +5,10 @@ import { meoGrowth } from "@/lib/meo";
 // トップの「成果は、数字で語る。」の区画。以前は大きな数字と小さな説明だけで、何の数字か・どれくらいかが
 // 読み取りにくかった。数字ごとに、その中身が一目で分かる小さな図を添える。
 // 載せる数字は以前と同じ6つ（既存の事実）。新しい数字は足さない。図はサーバーで描き、JavaScript を増やさない。
-// 紺の面の上に置くため、色は暗い面用（aqua・gold-bright・白の濃淡）で組む。
+// 紺の面の上に置くため、色は暗い面用（aqua・白の濃淡）で組む。橙は主ボタンだけに使う（2026-12-07）ので、図には使わない。
 
 // 領域ごとの色（暗い面用）。名前は services.ts の areas から取る
-const GROUP_COLOR: Record<string, string> = { 集客: "bg-aqua", 業務: "bg-gold-bright", 資金: "bg-glow" };
+const GROUP_COLOR: Record<string, string> = { 集客: "bg-aqua", 業務: "bg-white", 資金: "bg-glow" };
 
 /** 累計の推移（2019〜2026年）の細い折れ線。枠の幅いっぱいに伸ばす */
 function Spark() {
@@ -34,7 +34,7 @@ function Spark() {
       <line x1="4" x2={W - 6} y1={H - 18} y2={H - 18} stroke="rgb(255 255 255 / 0.18)" strokeWidth="1" />
       <path d={area} fill="rgb(116 199 214 / 0.14)" />
       <path className="vz-draw" d={line} pathLength={1} strokeDasharray="1" fill="none" stroke="#74c7d6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={ex} cy={ey} r="4.5" fill="#e8a33d" stroke="#0d1420" strokeWidth="2" />
+      <circle cx={ex} cy={ey} r="4.5" fill="#fff" stroke="#0d1420" strokeWidth="2" />
       <text x="4" y={H - 2} fontSize="11" fill="rgb(255 255 255 / 0.6)" className="num">{first.year}</text>
       <text x={W - 6} y={H - 2} fontSize="11" fill="rgb(255 255 255 / 0.6)" textAnchor="end" className="num">{last.year}</text>
     </svg>
@@ -74,16 +74,16 @@ function Bars({ rows, label }: { rows: { name: string; value: number; max: numbe
           <span>{r.name}</span>
           <span className="relative block h-3 overflow-hidden rounded-r">
             <span
-              className={`vz-grow absolute inset-y-0 left-0 rounded-r ${r.tone === "accent" ? "bg-gold-bright" : "bg-white/30"}`}
+              className={`vz-grow absolute inset-y-0 left-0 rounded-r ${r.tone === "accent" ? "bg-aqua" : "bg-white/30"}`}
               style={{ width: `${(r.value / r.max) * 100}%` }}
             />
             {r.tone === "cut" && (
               // 削れる分は斜線で示す（色だけに頼らない）
               <span
-                className="absolute inset-y-0 right-0 rounded-r border border-gold-bright/70"
+                className="absolute inset-y-0 right-0 rounded-r border border-white/60"
                 style={{
                   width: `${100 - (r.value / r.max) * 100}%`,
-                  background: "repeating-linear-gradient(135deg, rgb(232 163 61 / 0.55) 0 2px, transparent 2px 6px)",
+                  background: "repeating-linear-gradient(135deg, rgb(255 255 255 / 0.45) 0 2px, transparent 2px 6px)",
                 }}
               />
             )}
@@ -194,7 +194,7 @@ export default function NumberWall() {
             <p className="text-sm font-bold leading-6 text-white/85">{t.label}</p>
             <p className="mega-num mt-3 text-5xl text-white md:text-6xl">
               <CountUp value={t.value} duration={1.4 + (i % 3) * 0.3} />
-              <span className="ml-1 text-2xl text-gold-bright md:text-3xl">{t.suffix}</span>
+              <span className="ml-1 text-2xl text-aqua md:text-3xl">{t.suffix}</span>
             </p>
             <div className="mt-6 flex min-h-[4.5rem] items-end">{t.figure}</div>
             <div className="mt-4 border-t border-white/10 pt-3 text-sm leading-6 text-white/65">{t.note}</div>
