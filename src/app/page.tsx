@@ -108,8 +108,8 @@ export default function Home() {
       <JsonLd data={faqSchema(TOP_FAQ)} />
 
       {/* ヒーロー: 全画面の実写動画（ある街の一日）。どの業種の、どの時間にも仕組みが働いている、という筋 */}
-      <section data-drone-zone data-area="メインビジュアル" data-area-id="hero" className="relative flex min-h-svh flex-col overflow-hidden bg-ink text-white">
-        <HeroVideo objectPosition="60% center" />
+      <section data-drone-zone data-area="メインビジュアル" data-area-id="hero" className="relative flex min-h-svh flex-col overflow-hidden bg-ink text-white lg:min-h-[86svh]">
+        <HeroVideo objectPosition="var(--hero-pos)" />
         {/* 読みやすさの覆い: 左（見出し）・上（ヘッダー）・下（業種の帯）だけを暗くし、中央の街は見せる */}
         <div
           aria-hidden
@@ -122,15 +122,15 @@ export default function Home() {
 
         {/* 最初の画面は見出し・ボタン・数字だけにする。以前は英字のラベル・3つの事業カード・お知らせまで並び、
             スマホでは最初の画面がそれだけで埋まっていた。事業の入口とお知らせは、すぐ下の区画にある */}
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-10 pt-24 md:pb-24 md:pt-28">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-5 pb-10 pt-24 md:pb-16 md:pt-24">
           <div className="w-full min-w-0 max-w-3xl">
             {/* スマホの下の余白は pb-10。見出しが4行になり、pb-16 のままでは業種の帯が最初の画面から19px 外れた（390×844） */}
             {/* システム開発が主役（運用者の決定 2026-12-07。見出しは運用者が選んだ B 案）。
                 文節ごとに分けて渡し、語の途中で折り返さないようにする（SplitText は語ごとに1つの塊にする）。
                 sm・md は2行（1行目 20字が枠の幅 768px に入る大きさ）。lg 以上は 38px では弱いため（運用者 2026-12-07）、
-                文節で3行（9字・11字・15字）に組み、一番長い3行目が枠に入る一番大きい値にする。業種の帯は最初の画面に残る。
-                スマホは以前と同じ 8vw（文節で4行・最初の画面に収まる） */}
-            <h1 className="text-[8vw] font-black leading-[1.24] tracking-tight [word-break:auto-phrase] [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] sm:text-[1.85rem] md:text-[2.25rem] lg:text-[3.25rem] lg:leading-[1.2]">
+                文節で3行（9字・11字・15字）に組む。52px では画面に対して大きすぎた（運用者「もう少し小さく」2026-12-07）ので 44px。
+                スマホは 7.2vw（文節で4行・最初の画面に収まる） */}
+            <h1 className="text-[7.2vw] font-black leading-[1.28] tracking-tight [word-break:auto-phrase] [text-shadow:0_2px_30px_rgb(0_0_0/0.35)] sm:text-[1.85rem] md:text-[2.25rem] lg:text-[2.75rem] lg:leading-[1.25]">
               <SplitText text="自社の製品を" />
               <wbr />
               <SplitText text="作って" startIndex={6} />
@@ -150,7 +150,7 @@ export default function Home() {
                 用件は人によって違う。主のボタンはシステム開発の相談（種類を選んだ状態でフォームを開く）、
                 経理BPOほかの用件は下の1行で分ける。詳しい説明はシステム開発のページに置き、ここは要約だけにする */}
             <p className="mt-6 max-w-lg text-[15px] leading-[1.9] text-white/85 md:mt-7 md:text-base">
-              受発注・顧客管理・在庫などの業務システムから、AIを組み込んだWebアプリまで。要件定義から稼働後の改修まで、同じチームが担当する大阪の会社です。
+              受発注・顧客管理・在庫などの業務システムから、AIを組み込んだWebアプリまで。<mark className="marker-dark">要件定義から稼働後の改修まで、同じチーム</mark>が担当する大阪の会社です。
             </p>
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center md:mt-10">
               <Link
@@ -186,7 +186,7 @@ export default function Home() {
                 無料のセルフチェック
               </Link>
             </p>
-            <dl className="mt-10 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-5">
+            <dl className="mt-8 grid max-w-lg grid-cols-3 gap-4 border-t border-white/20 pt-5">
               {/* 1つ目は見出しの「自社の製品」の中身。ヘッダーの「自社プロダクト」の3つ（ラクシフトAI・AIO（SEO）対策エージェント・経理システム（セルフ版））。
                   以前の「補助上限350万円」は、下の補助金の帯にある */}
               {[
@@ -240,7 +240,7 @@ export default function Home() {
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Image src="/images/svc/system-development-3.webp" alt="白い机で、開発の担当と依頼主がタブレットの画面の案を指でたどって決める" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+                <Photo src="/images/svc/system-development-3.webp" alt="白い机で、開発の担当と依頼主がタブレットの画面の案を指でたどって決める" sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
               </figure>
             </Reveal>
           </div>
@@ -427,7 +427,7 @@ export default function Home() {
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Image src="/images/scene-aio.webp" alt="通勤の電車で、スマートフォンのAIに質問して答えを読む会社員" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[45%_center]" />
+                <Photo src="/images/scene-aio.webp" alt="通勤の電車で、スマートフォンのAIに質問して答えを読む会社員" sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[45%_center]" />
               </figure>
             </Reveal>
           </div>
@@ -645,7 +645,7 @@ export default function Home() {
             />
             <Reveal delay={0.1}>
               <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl shadow-lift">
-                <Image src="/images/scene-process.webp" alt="オンラインの相談で、画面の相手の話をメモに取る当社の担当" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+                <Photo src="/images/scene-process.webp" alt="オンラインの相談で、画面の相手の話をメモに取る当社の担当" sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
               </figure>
             </Reveal>
           </div>
@@ -682,7 +682,7 @@ export default function Home() {
               </div>
               <div className="flex flex-col gap-3 md:items-end">
                 <figure className="relative mb-2 aspect-[16/10] w-full overflow-hidden rounded-2xl shadow-card md:max-w-sm">
-                  <Image src="/images/scene-subsidy.webp" alt="申請書の下書きに赤を入れる、社長と当社の担当の手元" fill sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />
+                  <Photo src="/images/scene-subsidy.webp" alt="申請書の下書きに赤を入れる、社長と当社の担当の手元" sizes="(min-width: 768px) 24rem, 100vw" className="object-cover" />
                 </figure>
                 <Link
                   href="/services/ai-subsidy"

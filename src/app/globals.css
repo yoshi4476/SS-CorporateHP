@@ -411,6 +411,20 @@ mark.marker {
   padding-bottom: 0.06em;
 }
 
+/* 最初の画面の映像の中心。スマホは縦長で左右が大きく切れるので、人が写る左寄りにする（右寄りでは顔が左端で切れた） */
+[data-area-id="hero"] { --hero-pos: 40% center; }
+@media (min-width: 1024px) { [data-area-id="hero"] { --hero-pos: 60% center; } }
+
+/* 暗い地（最初の画面など）用のマーカー。文字は白のまま、下半分に橙を敷く */
+mark.marker-dark {
+  background: linear-gradient(transparent 60%, rgb(232 163 61 / 0.5) 0);
+  color: #fff;
+  font-weight: 700;
+  padding-bottom: 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
 mark.marker-aqua {
   background: none;
   color: var(--color-ink);

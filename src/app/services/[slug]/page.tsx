@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import MediaShowcase from "@/components/MediaShowcase";
 import KeiriTwoTracks from "@/components/KeiriTwoTracks";
+import Photo from "@/components/Photo";
 import PhotoBand from "@/components/PhotoBand";
 import InlineToolBox from "@/components/InlineToolBox";
 import { notFound } from "next/navigation";
@@ -102,7 +103,7 @@ export default async function ServicePage({ params }: Props) {
       {/* ヒーロー */}
       {/* その事業の現場の写真を全幅に敷く（イメージ写真）。文字は左に寄せ、左側だけを暗くする */}
       <section data-area="メインビジュアル" data-area-id="hero" className="relative overflow-hidden bg-ink text-white">
-        <Image src={svcPhoto(service.slug, 1)} alt={`${service.name}の現場のイメージ`} fill priority sizes="100vw" className="object-cover object-[65%_center]" />
+        <Photo src={svcPhoto(service.slug, 1)} alt={`${service.name}の現場のイメージ`} priority sizes="100vw" className="object-cover object-[65%_center]" />
         <div
           aria-hidden
           className="absolute inset-0"
