@@ -48,7 +48,7 @@ const MAIN_LINKS: { href: string; label: string }[] = [
   { href: "/services/system-development", label: "システム開発" },
   { href: "/services", label: "事業内容" },
   { href: "/company", label: "会社概要" },
-  { href: "/blog", label: "経理BPOブログ" },
+  { href: "/blog", label: "コラム" },
   { href: "/news", label: "お知らせ" },
   { href: "/contact", label: "無料相談" },
 ];
@@ -178,7 +178,7 @@ export default function Header() {
                 </div>
               </div>
               <Link href="/blog" className="text-sm font-medium text-ink transition-colors hover:text-pulse">
-                経理BPOブログ
+                コラム
               </Link>
               <Link href="/news" className="text-sm font-medium text-ink transition-colors hover:text-pulse">
                 お知らせ

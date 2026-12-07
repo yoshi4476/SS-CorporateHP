@@ -66,7 +66,7 @@ export const flow: { step: string; title: string; body: string }[] = [
 export const evidence: { image: string; alt: string; title: string; body: string; href: string }[] = [
   {
     image: "/images/pipeline/media.jpg",
-    alt: "経理BPOブログの記事一覧ページ",
+    alt: "コラムの記事一覧ページ",
     title: "メディアの器",
     body: "記事一覧・キーワード帯・用語集・問い合わせ導線まで制作します。記事が少ない立ち上げ期でも、メディアとして成立する構成にします。",
     href: "/blog",

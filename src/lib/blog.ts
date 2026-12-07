@@ -158,9 +158,10 @@ export function isSysdev(p: Pick<BlogPost, "category">): boolean {
   return p.category === SYSDEV_CATEGORY;
 }
 
-/** パンくず・構造化データに出すブログの名前（記事の分野に合わせる。経理の記事は今までどおり） */
+/** パンくず・構造化データに出す記事の置き場の名前。経理もシステム開発も「コラム」（運用者 2026-12-07） */
 export function blogNameOf(p: Pick<BlogPost, "category">): string {
-  return isSysdev(p) ? "システム開発ブログ" : "経理BPOブログ";
+  void p;
+  return "コラム";
 }
 
 export function withToc(html: string): { html: string; headings: Heading[] } {

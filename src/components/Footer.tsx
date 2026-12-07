@@ -105,8 +105,8 @@ export default function Footer() {
               </li>
             </ul>
           </nav>
-          <nav aria-label="経理BPOブログ">
-            <p className="eyebrow mb-4 !text-aqua">経理BPOブログ</p>
+          <nav aria-label="コラム">
+            <p className="eyebrow mb-4 !text-aqua">コラム</p>
             <ul className="grid gap-0 text-sm text-white/75 md:gap-2.5">
               <li>
                 <Link href="/blog" className="tap font-bold transition-colors hover:text-white">

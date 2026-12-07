@@ -9,7 +9,7 @@ import { pageMeta } from "@/lib/meta";
 export const metadata: Metadata = pageMeta({
   title: "経理の記事をテーマから探す",
   description:
-    "経理BPOブログの記事を、経理BPO・外注、記帳・仕訳、請求書・支払、月次決算、自動化、属人化、個人事業主の7テーマにまとめました。テーマごとに、まず読む1本と掘り下げる記事に分けているので、知りたいことから順に読めます。",
+    "コラムの経理の記事を、経理BPO・外注、記帳・仕訳、請求書・支払、月次決算、自動化、属人化、個人事業主の7テーマにまとめました。テーマごとに、まず読む1本と掘り下げる記事に分けているので、知りたいことから順に読めます。",
   path: "/blog/theme",
 });
 
@@ -20,7 +20,7 @@ export default function ThemeIndex() {
         data={[
           breadcrumbSchema([
             { name: "トップ", path: "/" },
-            { name: "経理BPOブログ", path: "/blog" },
+            { name: "コラム", path: "/blog" },
             { name: "テーマから探す", path: "/blog/theme" },
           ]),
         ]}
@@ -28,9 +28,9 @@ export default function ThemeIndex() {
       <section className="border-b border-line py-14 md:py-20">
         <div className="mx-auto max-w-7xl px-5">
           <nav aria-label="パンくず" className="text-xs text-slate">
-            <Link href="/blog" className="hover:text-pulse">経理BPOブログ</Link>
+            <Link href="/blog" className="hover:text-pulse">コラム</Link>
           </nav>
-          <p className="eyebrow mt-6">経理BPOブログ</p>
+          <p className="eyebrow mt-6">コラム</p>
           <h1 className="mt-4 text-3xl font-black md:text-5xl">テーマから探す</h1>
           <p className="mt-6 max-w-2xl text-[15px] leading-[1.9] text-slate md:text-base">
             記事を困りごとの単位で束ねています。各テーマの最初に全体像をつかむ1本を置き、そこから個別の記事へ進める作りです。

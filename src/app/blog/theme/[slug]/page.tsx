@@ -38,7 +38,7 @@ export default async function ThemePage({ params }: Props) {
         data={[
           breadcrumbSchema([
             { name: "トップ", path: "/" },
-            { name: t.sysdev ? "システム開発ブログ" : "経理BPOブログ", path: "/blog" },
+            { name: "コラム", path: "/blog" },
             { name: "テーマから探す", path: "/blog/theme" },
             { name: t.name, path: `/blog/theme/${t.slug}` },
           ]),
@@ -67,7 +67,7 @@ export default async function ThemePage({ params }: Props) {
         <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-14 md:py-20 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <nav aria-label="パンくず" className="text-xs text-slate">
-              <Link href="/blog" className="hover:text-pulse">{t.sysdev ? "システム開発ブログ" : "経理BPOブログ"}</Link>
+              <Link href="/blog" className="hover:text-pulse">コラム</Link>
               <span className="mx-2">/</span>
               <Link href="/blog/theme" className="hover:text-pulse">テーマから探す</Link>
             </nav>

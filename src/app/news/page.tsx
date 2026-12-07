@@ -85,7 +85,7 @@ export default function NewsPage() {
           </p>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {[
-              { href: "/blog", label: "経理BPOブログ", body: "記帳・請求・給与・月次決算など、経理の進め方と外注の判断を解説しています。", ext: false },
+              { href: "/blog", label: "コラム", body: "記帳・請求・給与・月次決算など経理の進め方と外注の判断、システム開発の費用と進め方を解説しています。", ext: false },
               { href: site.labUrl, label: "AI集客ラボ", body: "SEO・AIO・LLMOの実践と、業種ごとの集客を解説している運営メディアです。", ext: true },
               { href: "/services", label: "事業内容", body: "集客・社内業務・補助金まで、ひとつのチームで引き受けている事業の一覧です。", ext: false },
             ].map((x) => (

@@ -52,7 +52,7 @@ const INTROS: { key: string; label: string; text: string }[] = [
   {
     key: "long",
     label: "会社紹介文（長）",
-    text: `${site.name}（本社：大阪市東成区、代表取締役：${site.ceo}、法人番号：${site.corporateNumber}）は、${foundedMonth}に設立したAIコンサルティング・デジタルマーケティング会社です。${areas.map((a) => `「${a.name}」`).join("")}の${areas.length}つの領域で、${serviceNames}の各事業を手がけています。自社プロダクトとして${productNames}を提供し、メディア「AI集客ラボ」「経理BPOブログ」を運営しています。社名の「セブンセンシズ」は、五感を超えた第六感の、さらに先にある「第七感」に由来します。`,
+    text: `${site.name}（本社：大阪市東成区、代表取締役：${site.ceo}、法人番号：${site.corporateNumber}）は、${foundedMonth}に設立したAIコンサルティング・デジタルマーケティング会社です。${areas.map((a) => `「${a.name}」`).join("")}の${areas.length}つの領域で、${serviceNames}の各事業を手がけています。自社プロダクトとして${productNames}を提供し、メディア「AI集客ラボ」と、経理とシステム開発のコラムを運営しています。社名の「セブンセンシズ」は、五感を超えた第六感の、さらに先にある「第七感」に由来します。`,
   },
 ];
 

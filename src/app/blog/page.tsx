@@ -24,7 +24,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   // 2026-12-07 からシステム開発の記事も載せる（運用者「新しい記事はシステム開発だけ」）。経理BPOの記事はそのまま残す
-  title: "経理BPO・システム開発ブログ｜外注と開発の判断に使う実務メディア",
+  title: "コラム｜経理の外注とシステム開発の判断に使う実務メディア",
   description:
     "記帳・請求・給与計算といった経理業務の外注と、業務システム・Webアプリの開発を、中小企業の実務目線で解説するメディアです。経理代行の費用相場や依頼先の選び方、システム開発の費用の目安・見積もりの見方・開発会社の選び方を載せています。",
   path: "/blog",
@@ -50,12 +50,12 @@ export default function BlogPage() {
         data={[
           breadcrumbSchema([
             { name: "トップ", path: "/" },
-            { name: "経理BPO・システム開発ブログ", path: "/blog" },
+            { name: "コラム", path: "/blog" },
           ]),
           {
             "@context": "https://schema.org",
             "@type": "Blog",
-            name: "経理BPO・システム開発ブログ",
+            name: "コラム",
             description:
               "経理業務の外注と、業務システムの開発を、中小企業の実務目線で解説するメディア",
             url: `${site.url}/blog`,
@@ -91,7 +91,7 @@ export default function BlogPage() {
         <div className="relative mx-auto max-w-7xl px-5 pb-14 pt-14 md:pb-20 md:pt-20">
           <Reveal>
             <span aria-hidden className="mb-6 block h-1.5 w-20 rounded-full bg-gradient-to-r from-pulse to-aqua" />
-            <p className="eyebrow">経理BPO・システム開発ブログ</p>
+            <p className="eyebrow">コラム</p>
             <h1 className="mt-5 max-w-3xl text-3xl font-black leading-[1.3] md:text-5xl">
               業務は、止められない。
               <br />
@@ -341,7 +341,7 @@ export default function BlogPage() {
                 このメディアについて
               </h2>
               <p className="mt-6 text-[15px] leading-[1.9] text-white/70">
-                経理BPO・システム開発ブログは、{site.name}が運営しています。
+                コラムは、{site.name}が運営しています。
                 自社でバックオフィスの仕組み化を実践し、その過程で分かったことを書いています。
                 机上の整理ではなく、実際に動かして残った手順だけを扱います。
               </p>
