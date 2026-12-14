@@ -23,7 +23,8 @@ export type ListItem = {
 
 const PAGE = 6;
 
-export default function BlogList({ items }: { items: ListItem[] }) {
+// showTabs=false: カテゴリが1つしかない一覧（システム開発のコラム）で「すべて」と同じ札が2つ並ぶのを避ける
+export default function BlogList({ items, showTabs = true }: { items: ListItem[]; showTabs?: boolean }) {
   const [active, setActive] = useState<string>("all");
   const [shown, setShown] = useState(PAGE);
 
@@ -53,7 +54,7 @@ export default function BlogList({ items }: { items: ListItem[] }) {
 
   return (
     <>
-      <div role="tablist" aria-label="カテゴリ" className="mt-8 flex flex-wrap gap-2">
+      {showTabs && <div role="tablist" aria-label="カテゴリ" className="mt-8 flex flex-wrap gap-2">
         {tabs.map((c) => {
           const on = active === c.slug;
           return (
@@ -74,7 +75,7 @@ export default function BlogList({ items }: { items: ListItem[] }) {
             </button>
           );
         })}
-      </div>
+      </div>}
 
       <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
         {visible.map((p, i) => (
