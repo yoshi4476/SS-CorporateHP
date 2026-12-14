@@ -65,6 +65,24 @@
 /blog/gaichuuhi-seikyusho-template-muryou/ /blog/gaichuuhi-seikyuusho-nashi/ 301
 /blog/gaichuuhi-seikyusho-template-muryou /blog/gaichuuhi-seikyuusho-nashi/ 301
 
+# 旧サイトの階層（/keiri-jitsumu/・/keiri-bpo/）の記事は /blog/ に移した。Search Console が 404 として
+# 覚えていた9本を、同じ記事へ送る（2026-12-14・行き先はすべて本番で200を確かめた）
+/keiri-jitsumu/gaichuuhi-seikyuusho-kakikata  /blog/gaichuuhi-seikyuusho-kakikata  301
+/keiri-jitsumu/keiri-manual-tsukurikata       /blog/keiri-manual-tsukurikata       301
+/keiri-jitsumu/keiri-jidoka-python            /blog/keiri-jidoka-python            301
+/keiri-jitsumu/keiri-gyomu-flow-template      /blog/keiri-gyomu-flow-template      301
+/keiri-jitsumu/keiri-shigoto-koritsuka        /blog/keiri-shigoto-koritsuka        301
+/keiri-bpo/keiri-gaichuu-kichodaiko-center    /blog/keiri-gaichuu-kichodaiko-center 301
+/keiri-bpo/chusho-keiri-koritsuka             /blog/chusho-keiri-koritsuka         301
+/keiri-bpo/seikyusho-jidoka-ai                /blog/seikyusho-jidoka-ai            301
+/keiri-bpo/keiri-koritsuka-jirei              /blog/keiri-koritsuka-jirei          301
+# AIエージェント開発はシステム開発のページにまとめた
+/services/ai-agent-development                /services/system-development         301
+/services/ai-agent-development/               /services/system-development         301
+# 末尾のスラッシュ付きは上の行に当たらず404だった（Search Console の 404 に出ていた）
+/blog/arubaito-souki-rishoku-fusegu/          /blog   301
+/blog/tenpo-staff-kyouiku-manual/             /blog   301
+
 # 制作見本は 2026-12-04 に別の置き場へ移した（運用者「noindex で見えなくなるのが一番だめ」。サイトの中に noindex の
 # ページを置かない）。旧URLは下の階層もそのまま新しい置き場へ送る。見本の一覧の /samples/ は置き場の頂に何も無いので、
 # 見本を並べた HP/LP制作のページへ送る（上から順に当てはまるので、一覧の行を先に書く）
