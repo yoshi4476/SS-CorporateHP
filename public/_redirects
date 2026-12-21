@@ -98,3 +98,6 @@
 /_not-found       /   301
 /_not-found/      /   301
 /_not-found.html  /   301
+# 統合: kichodaiko-ryokinhyo-zeirishi に吸収（2026-12-21）
+/blog/zeirishi-kichodaiko-marunage/ /blog/kichodaiko-ryokinhyo-zeirishi/ 301
+/blog/zeirishi-kichodaiko-marunage /blog/kichodaiko-ryokinhyo-zeirishi/ 301
