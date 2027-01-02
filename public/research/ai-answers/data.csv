@@ -1,19 +1,34 @@
 ﻿調べた日,問い,AI,結論,根拠の一文,記事
-2026-10-04,バックオフィスBPOに向いている企業の特徴はありますか？,ChatGPT,はい（対象になる・できる）,はい。検索した情報を整理すると、人手不足や属人化を抱え、定型業務に多くの時間を取られている企業は、バックオフィスBPOに向いています。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
-2026-10-04,バックオフィスBPOに向いている企業の特徴はありますか？,Claude,はい（対象になる・できる）,バックオフィスBPOに向いているのは、次のような企業です。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
-2026-10-04,バックオフィスBPOに向いている企業の特徴はありますか？,Gemini,はい（対象になる・できる）,バックオフィスBPO（経理・人事・労務・総務などの業務委託）に向いている企業には、「リソースの課題」「業務の性質」「成長フェーズ」においていくつかの共通した特徴があります。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
-2026-10-04,バックオフィスBPOを始めるときによくある失敗はありますか？,ChatGPT,はい（対象になる・できる）,はい。バックオフィスBPOを自社の経理・人事・総務などを外部に委託することとして考えると、よくある失敗は「任せたのに社内の手間が減らない」「想定より費用が増える」です。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
-2026-10-04,バックオフィスBPOを始めるときによくある失敗はありますか？,Claude,はい（対象になる・できる）,はい、あります。検索結果で共通していた失敗は次の5つです。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
-2026-10-04,バックオフィスBPOを始めるときによくある失敗はありますか？,Gemini,はい（対象になる・できる）,バックオフィス（経理、人事、労務、総務など）のBPO（Business Process Outsourcing）を開始する際によくある失敗は、大きく分けて「準備・選定段階」「運用の切り替え段階」「運用開始後の維持・管理段階」の3つのフェーズ,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
+2027-01-02,アプリ開発 アプリを開発した後も費用はかかりますか？,ChatGPT,はい（対象になる・できる）,はい。アプリは開発・公開した後も、運用や保守の費用がかかることがあります。,https://corp.7senses.co.jp/blog/app-kaihatsu-hiyou-souba
+2027-01-02,アプリ開発 アプリを開発した後も費用はかかりますか？,Claude,はい（対象になる・できる）,結論:開発後も費用はかかります。アプリはリリースして終わりではなく、運用や保守が必要です。,https://corp.7senses.co.jp/blog/app-kaihatsu-hiyou-souba
+2027-01-02,アプリ開発 アプリを開発した後も費用はかかりますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/app-kaihatsu-hiyou-souba
+2027-01-02,バックオフィスBPOを始めるときによくある失敗はありますか？,ChatGPT,はい（対象になる・できる）,はい。バックオフィスBPOを導入する際は、業務を整理しないまま委託し、社内と委託先の認識がずれることがよくある失敗です。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
+2027-01-02,バックオフィスBPOを始めるときによくある失敗はありますか？,Claude,はい（対象になる・できる）,はい、よくある失敗はあります。,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
+2027-01-02,バックオフィスBPOを始めるときによくある失敗はありますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/backoffice-bpo-toha
+2027-01-02,経費精算不正事例 経費精算のチェックだけを外に頼めますか？,ChatGPT,はい（対象になる・できる）,はい、経費精算のチェック業務だけを外部に委託することは可能です。,https://corp.7senses.co.jp/blog/keihi-seisan-fusei-jirei
+2027-01-02,経費精算不正事例 経費精算のチェックだけを外に頼めますか？,Claude,はい（対象になる・できる）,結論：経費精算のチェックだけを外部に頼むことはできます。,https://corp.7senses.co.jp/blog/keihi-seisan-fusei-jirei
+2027-01-02,経費精算不正事例 経費精算のチェックだけを外に頼めますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/keihi-seisan-fusei-jirei
 2026-10-04,記帳代行は経費精算のチェックまで対応できますか？,ChatGPT,条件による,はい、経費精算のチェックまで対応できる業者はあります。ただし、記帳代行の契約に含まれるかは、業者やプランによって異なります。,
 2026-10-04,記帳代行は経費精算のチェックまで対応できますか？,Claude,条件による,結論: 対応できる場合が多いですが、業者次第です。,
 2026-10-04,記帳代行は経費精算のチェックまで対応できますか？,Gemini,条件による,結論から申し上げますと、多くの記帳代行会社やオンライン経理アウトソーシングサービス（BPO）で「経費精算のチェック」まで対応可能です。,
 2026-10-04,経費精算規程がないまま外注しても大丈夫ですか？,ChatGPT,結論が読み取れず,,
 2026-10-04,経費精算規程がないまま外注しても大丈夫ですか？,Claude,はい（対象になる・できる）,結論: 経費精算規程がなくても外注はできます。,
 2026-10-04,経費精算規程がないまま外注しても大丈夫ですか？,Gemini,はい（対象になる・できる）,結論から申し上げますと、「経費精算規程」がない状態でも外注（業務委託）すること自体は、法律的にも税務的にも問題ありません。,
+2027-01-02,経理部と経理課の仕事内容は変わりますか？,ChatGPT,条件による,経理部と経理課は、名前だけで仕事内容が決まるわけではありません。,https://corp.7senses.co.jp/blog/keiri-bu-keiri-ka-chigai
+2027-01-02,経理部と経理課の仕事内容は変わりますか？,Claude,いいえ（対象外・できない）,結論:経理部と経理課で、仕事の中身は基本的に変わりません。違いは組織上の階層(大きさ)です。,https://corp.7senses.co.jp/blog/keiri-bu-keiri-ka-chigai
+2027-01-02,経理部と経理課の仕事内容は変わりますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/keiri-bu-keiri-ka-chigai
+2027-01-02,経理課の求人に応募すると財務の仕事もしますか？,ChatGPT,条件による,財務の仕事も担当する可能性はありますが、経理課という名前だけでは分かりません。,https://corp.7senses.co.jp/blog/keiri-bu-keiri-ka-chigai
+2027-01-02,経理課の求人に応募すると財務の仕事もしますか？,Claude,条件による,結論：会社によります。,https://corp.7senses.co.jp/blog/keiri-bu-keiri-ka-chigai
+2027-01-02,経理課の求人に応募すると財務の仕事もしますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/keiri-bu-keiri-ka-chigai
 2026-10-04,経理代行サービスに資格を持つ担当者は必要ですか？,ChatGPT,条件による,一般的な経理代行であれば、担当者に資格は必須ではありません。ただし、税務申告や税務相談まで依頼する場合は、原則として税理士などの関与が必要です。,https://corp.7senses.co.jp/blog/keiri-daiko-service
 2026-10-04,経理代行サービスに資格を持つ担当者は必要ですか？,Claude,条件による,記帳・入力などの経理業務の代行だけなら、税理士資格は法律上不要です。ただし、税務申告書の作成、税務代理、税務相談を行う場合は、税理士(または税理士法人)でなければできません。,https://corp.7senses.co.jp/blog/keiri-daiko-service
 2026-10-04,経理代行サービスに資格を持つ担当者は必要ですか？,Gemini,条件による,結論から申し上げますと、日常的な一般的な経理業務（記帳代行や請求書発行など）を行うだけであれば、担当者に法律上の資格は必須ではありません。,https://corp.7senses.co.jp/blog/keiri-daiko-service
+2027-01-02,税務申告まで経理代行会社に頼めますか？,ChatGPT,条件による,はい、税務申告まで一括して依頼できる場合があります。ただし、経理代行会社が提携する税理士・税理士法人などが申告を担当する体制かどうかを確認してください。,https://corp.7senses.co.jp/blog/keiri-gaichuu-hiyou-souba
+2027-01-02,税務申告まで経理代行会社に頼めますか？,Claude,条件による,結論: 税務申告まで頼めますが、頼む相手は税理士(税理士事務所、または税理士が所属・提携している経理代行サービス)に限られます。,https://corp.7senses.co.jp/blog/keiri-gaichuu-hiyou-souba
+2027-01-02,税務申告まで経理代行会社に頼めますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/keiri-gaichuu-hiyou-souba
+2027-01-02,経理の委託費用の相場は外注と同じ？,ChatGPT,はい（対象になる・できる）,はい。「経理の委託」と「経理の外注」は、どちらも経理業務を社外に任せることを指すため、呼び方によって相場が分かれるわけではありません。,https://corp.7senses.co.jp/blog/keiri-gaichuu-hiyou-souba
+2027-01-02,経理の委託費用の相場は外注と同じ？,Claude,はい（対象になる・できる）,結論：ほぼ同じと考えてかまいません。 「経理の委託」と「経理の外注」は同じ意味で、相場も同じです。,https://corp.7senses.co.jp/blog/keiri-gaichuu-hiyou-souba
+2027-01-02,経理の委託費用の相場は外注と同じ？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/keiri-gaichuu-hiyou-souba
 2026-10-04,経理 記帳代行センターに確定申告まで頼めますか？,ChatGPT,結論が読み取れず,,https://corp.7senses.co.jp/blog/keiri-gaichuu-kichodaiko-center
 2026-10-04,経理 記帳代行センターに確定申告まで頼めますか？,Claude,条件による,結論：記帳代行センターが税理士事務所でなければ、確定申告の書類作成や申告代理は頼めません。,https://corp.7senses.co.jp/blog/keiri-gaichuu-kichodaiko-center
 2026-10-04,経理 記帳代行センターに確定申告まで頼めますか？,Gemini,条件による,結論からお伝えすると、依頼先の「記帳代行センター（会社）」に税理士が関与しているかどうかによって、確定申告まで頼めるかが決まります。,https://corp.7senses.co.jp/blog/keiri-gaichuu-kichodaiko-center
@@ -35,9 +50,21 @@
 2026-10-04,請求書封筒書き方 請求書在中はスタンプでないといけませんか？,ChatGPT,いいえ（対象外・できない）,いいえ、「請求書在中」はスタンプでなくても大丈夫です。手書きでも、封筒に印刷しても問題ありません。,https://corp.7senses.co.jp/blog/seikyusho-fuutou-kakikata
 2026-10-04,請求書封筒書き方 請求書在中はスタンプでないといけませんか？,Claude,いいえ（対象外・できない）,「請求書在中」はスタンプでなくても構いません。手書きでもスタンプでもどちらでも問題ありません。,https://corp.7senses.co.jp/blog/seikyusho-fuutou-kakikata
 2026-10-04,請求書封筒書き方 請求書在中はスタンプでないといけませんか？,Gemini,いいえ（対象外・できない）,結論から言うと、「請求書在中」はスタンプでなくても問題ありません。,https://corp.7senses.co.jp/blog/seikyusho-fuutou-kakikata
+2027-01-02,請求書 発行件数が少なくても代行を使うべきですか？,ChatGPT,条件による,発行件数が少なくても、手間やミスを減らせるなら代行を使う価値はあります。 ただし、件数だけで決めず、依頼後に社内に残る作業も含めて費用対効果を比べるのがおすすめです。,https://corp.7senses.co.jp/blog/seikyusho-hakko-tesuryo-souba
+2027-01-02,請求書 発行件数が少なくても代行を使うべきですか？,Claude,いいえ（対象外・できない）,結論: 発行件数が少ないなら、代行を使う必要はあまりありません。,https://corp.7senses.co.jp/blog/seikyusho-hakko-tesuryo-souba
+2027-01-02,請求書 発行件数が少なくても代行を使うべきですか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/seikyusho-hakko-tesuryo-souba
+2027-01-02,請求書発行の手数料を抑える方法はありますか？,ChatGPT,はい（対象になる・できる）,はい。請求書の発行手数料や関連する費用は、発行方法や契約を見直すことで抑えられる場合があります。,https://corp.7senses.co.jp/blog/seikyusho-hakko-tesuryo-souba
+2027-01-02,請求書発行の手数料を抑える方法はありますか？,Claude,はい（対象になる・できる）,請求書発行の手数料は抑えられます。,https://corp.7senses.co.jp/blog/seikyusho-hakko-tesuryo-souba
+2027-01-02,請求書発行の手数料を抑える方法はありますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/seikyusho-hakko-tesuryo-souba
 2026-10-04,請求書 電子帳簿保存法とAI-OCRの導入は関係がありますか？,ChatGPT,はい（対象になる・できる）,はい、関係があります。,https://corp.7senses.co.jp/blog/seikyusho-jidoka-ai
 2026-10-04,請求書 電子帳簿保存法とAI-OCRの導入は関係がありますか？,Claude,はい（対象になる・できる）,関係はありますが、直接の義務ではありません。,https://corp.7senses.co.jp/blog/seikyusho-jidoka-ai
 2026-10-04,請求書 電子帳簿保存法とAI-OCRの導入は関係がありますか？,Gemini,はい（対象になる・できる）,実務上において「電帳法の保存要件をクリアしつつ業務効率化を進める」ために非常に深い関係（高い相乗効果）があります。,https://corp.7senses.co.jp/blog/seikyusho-jidoka-ai
+2027-01-02,請求書 三つ折りにしない方がよい書類はありますか？,ChatGPT,はい（対象になる・できる）,はい。請求書自体は、一般的には三つ折りにして郵送しても問題ありません。 ただし、取引先から「折らずに送ってほしい」と指定されている場合は、その指示に従いましょう。,https://corp.7senses.co.jp/blog/seikyusho-mitsuori-yarikata
+2027-01-02,請求書 三つ折りにしない方がよい書類はありますか？,Claude,はい（対象になる・できる）,はい、あります。請求書そのものは三つ折りで問題ありません。,https://corp.7senses.co.jp/blog/seikyusho-mitsuori-yarikata
+2027-01-02,請求書 三つ折りにしない方がよい書類はありますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/seikyusho-mitsuori-yarikata
+2027-01-02,請求書 三つ折り作業の負担を減らす方法はありますか？,ChatGPT,はい（対象になる・できる）,はい。請求書の三つ折り作業は、郵送する件数を減らす、折る作業を機械化する、発送ごと外部に任せることで軽減できます。,https://corp.7senses.co.jp/blog/seikyusho-mitsuori-yarikata
+2027-01-02,請求書 三つ折り作業の負担を減らす方法はありますか？,Claude,はい（対象になる・できる）,あります。主な方法は次の4つです。,https://corp.7senses.co.jp/blog/seikyusho-mitsuori-yarikata
+2027-01-02,請求書 三つ折り作業の負担を減らす方法はありますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/seikyusho-mitsuori-yarikata
 2026-10-04,請求書照合の自動化とAI-OCRは同じですか？,ChatGPT,いいえ（対象外・できない）,同じではありません。AI-OCRは「請求書を読み取ってデータにする技術」、請求書照合の自動化は「そのデータを発注・納品情報などと比較して、違いを確認する仕組み」です。,https://corp.7senses.co.jp/blog/seikyusho-shougou-jidoka
 2026-10-04,請求書照合の自動化とAI-OCRは同じですか？,Claude,いいえ（対象外・できない）,結論: 同じではありません。,https://corp.7senses.co.jp/blog/seikyusho-shougou-jidoka
 2026-10-04,請求書照合の自動化とAI-OCRは同じですか？,Gemini,いいえ（対象外・できない）,結論から言うと、「請求書照合の自動化」と「AI-OCR」は同じではありません。,https://corp.7senses.co.jp/blog/seikyusho-shougou-jidoka
@@ -47,6 +74,15 @@
 2026-10-04,請求書 経理担当者が1人しかいない場合、3点照合は省略してもよいですか？,ChatGPT,いいえ（対象外・できない）,経理担当者が1人しかいないという理由だけで、3点照合を省略するのは適切ではありません。,https://corp.7senses.co.jp/blog/seikyusho-shougou-jidoka
 2026-10-04,請求書 経理担当者が1人しかいない場合、3点照合は省略してもよいですか？,Claude,いいえ（対象外・できない）,結論: 省略は推奨されません。担当者が1人でも照合は行い、1人で完結しないよう代替の牽制を入れるのが一般的な考え方です。,https://corp.7senses.co.jp/blog/seikyusho-shougou-jidoka
 2026-10-04,請求書 経理担当者が1人しかいない場合、3点照合は省略してもよいですか？,Gemini,条件による,経理担当者が1人しかいない場合、法律で「3点照合（注文書・納品書・請求書の照合）」が直接義務付けられているわけではないため、会社の運用として省略すること自体は可能です。,https://corp.7senses.co.jp/blog/seikyusho-shougou-jidoka
+2027-01-02,適格 請求書の名称や様式に決まりはありますか？,ChatGPT,いいえ（対象外・できない）,適格請求書の名称や様式に決まりはありません。,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格 請求書の名称や様式に決まりはありますか？,Claude,いいえ（対象外・できない）,適格請求書の名称や様式に、法令上の決まりはありません。,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格 請求書の名称や様式に決まりはありますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格 受け取った請求書に登録番号がないとき、自社で書き足せますか？,ChatGPT,いいえ（対象外・できない）,自社が登録番号を一方的に書き足すだけでは、適格請求書として扱えません。,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格 受け取った請求書に登録番号がないとき、自社で書き足せますか？,Claude,いいえ（対象外・できない）,結論: 自社(受け取った側)で登録番号を書き足しても、適格請求書にはなりません。,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格 受け取った請求書に登録番号がないとき、自社で書き足せますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格請求書がなくても仕入税額控除できる取引はありますか？,ChatGPT,はい（対象になる・できる）,はい、あります。消費税の仕入税額控除には、原則として一定事項を記載した帳簿と適格請求書等の保存が必要ですが、例外や経過措置があります。,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格請求書がなくても仕入税額控除できる取引はありますか？,Claude,はい（対象になる・できる）,はい、あります。インボイス制度では、適格請求書（インボイス）がなくても、帳簿だけを保存すれば仕入税額控除できる取引が限定的に認められています。,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
+2027-01-02,適格請求書がなくても仕入税額控除できる取引はありますか？,Gemini,（聞けず）,,https://corp.7senses.co.jp/blog/tekikaku-seikyusho-youken
 2026-10-04,半年放置はNG？,ChatGPT,条件による,半年放置は避けたほうがよいですが、半年で一律に問題が起きるわけではありません。,https://corp.7senses.co.jp/blog/tsucho-kicho-yarikata
 2026-10-04,半年放置はNG？,Claude,条件による,結論: 車は半年放置が非推奨です。バイクは準備をしていれば半年以上いけますが、準備なしだと1か月が限界です。,https://corp.7senses.co.jp/blog/tsucho-kicho-yarikata
 2026-10-04,半年放置はNG？,Gemini,条件による,「半年放置」がNGかどうかは、何（対象物や状況）を放置しているかによって大きく異なります。,https://corp.7senses.co.jp/blog/tsucho-kicho-yarikata
